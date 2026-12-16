@@ -29,10 +29,10 @@
   </section>
 
   <div class="stats-strip" data-reveal>
-    <div class="stat"><div class="k">Market cap</div><div class="v" id="s-mcap">—</div><div class="s">live from the DEX</div></div>
-    <div class="stat"><div class="k">Qubits</div><div class="v" id="s-qb">—</div><div class="s">wallets in state |1⟩</div></div>
-    <div class="stat"><div class="k">Entanglements</div><div class="v q" id="s-ent">—</div><div class="s">transfers linking qubits</div></div>
     <div class="stat"><div class="k">Host block</div><div class="v ok" id="s-block">—</div><div class="s">live Robinhood Chain head</div></div>
+    <div class="stat"><div class="k">Block time</div><div class="v q" id="s-bt">—</div><div class="s">average over the last 200 blocks</div></div>
+    <div class="stat"><div class="k">Transactions</div><div class="v" id="s-txs">—</div><div class="s">in the latest block</div></div>
+    <div class="stat"><div class="k">Gas price</div><div class="v" id="s-gas">—</div><div class="s">gwei, paid in ETH</div></div>
   </div>
 
   <section class="sec" id="principles">
@@ -48,18 +48,6 @@
         <p class="mt" style="margin-bottom:0">A research agent that lives on the lattice. It explains quantum physics in plain words, reads live Robinhood Chain data and measures any wallet you paste. English or Bahasa Indonesia.</p>
         <div class="opts"><span>⚙ lattice_stats()</span><span>⚙ measure_wallet()</span><span>⚙ chain_head()</span></div></div>
       <a class="btn violet lg" href="agent.html">Talk to Q-Agent →</a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head" data-reveal><div class="kicker">Live</div><h2>Measurements right now</h2></div>
-    <div class="grid live-grid">
-      <div class="card pad"><div class="row spread"><h3>Measurement log</h3><a class="btn ghost sm" href="map.html">◎ Lattice map</a></div><div class="feed mt" id="feed"></div></div>
-      <div class="card pad mini-stats">
-        <div class="stat"><div class="k">Avg. links</div><div class="v" id="s-links">—</div><div class="s">qubits each sender entangles</div></div>
-        <div class="stat"><div class="k">Decohered</div><div class="v bad" id="s-dec">—</div><div class="s">wallets that burned tokens</div></div>
-        <div class="stat"><div class="k">Last measurement</div><div class="v" id="s-last">—</div><div class="s">newest transfer on the lattice</div></div>
-      </div>
     </div>
   </section>
 

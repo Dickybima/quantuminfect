@@ -1,4 +1,4 @@
-import { CONFIG, $, $$, esc, fmt, money, ago, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, getState, feedText, ensureChain, toast } from './common.js';
+import { CONFIG, $, $$, esc, fmt, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, chainStats, ensureChain, toast } from './common.js';
 
 mountChrome('Home');
 $$('.tk').forEach((e) => (e.textContent = CONFIG.ticker));
@@ -66,15 +66,11 @@ addEventListener('pointermove', (e) => {
 logo.onclick = (e) => { burst(e.clientX, e.clientY, 40); glitch(logo); sfx('measure'); for (let i = 0; i < 8; i++) setTimeout(fire, i * 50); };
 
 async function load() {
-  const st = await getState(true);
-  countTo($('#s-mcap'), st.mcap, money);
-  countTo($('#s-qb'), st.qubits);
-  countTo($('#s-ent'), st.entanglements);
-  $('#s-block').textContent = '#' + fmt(st.lastBlock);
-  countTo($('#s-links'), st.avgLinks, (n) => n.toFixed(2));
-  countTo($('#s-dec'), st.decohered);
-  $('#s-last').textContent = st.feed[0] ? ago(st.feed[0].ts) : '—';
-  $('#feed').innerHTML = st.feed.slice(0, 14).map((e) => `<div class="feed-row"><span class="t">${ago(e.ts).replace(' ago', '')}</span><span>${feedText(e)}</span></div>`).join('');
+  const v = await chainStats();
+  $('#s-block').textContent = '#' + fmt(v.block);
+  $('#s-bt').textContent = v.blockTime == null ? '—' : v.blockTime < 1 ? `${Math.round(v.blockTime * 1000)}ms` : `${v.blockTime.toFixed(2)}s`;
+  countTo($('#s-txs'), v.txs);
+  $('#s-gas').textContent = v.gasGwei == null ? '—' : v.gasGwei < 0.01 ? v.gasGwei.toFixed(4) : v.gasGwei.toFixed(3);
 }
-load().catch(console.error);
+load().catch((e) => console.warn('Robinhood Chain RPC unreachable', e));
 setInterval(() => load().catch(() => {}), 10000);

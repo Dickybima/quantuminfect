@@ -1,4 +1,4 @@
-import { CONFIG, $, esc, fmt, mask, rng, fakeAddr, mountChrome, getState, eraOf } from './common.js';
+import { CONFIG, $, esc, fmt, mask, rng, mountChrome, getState, eraOf } from './common.js';
 
 mountChrome('Lattice');
 const N = 160, C = N / 2, RAD = 72, INK = '#12121a';
@@ -20,7 +20,6 @@ function build(st) {
   cells = []; grid = new Map();
   const r = rng(7), add = (c) => { grid.set(c.x + ',' + c.y, c); cells.push(c); return c; };
   const host = add({ x: C, y: C, addr: 'HOST', parent: null, kids: 0, strain: 'e1', state: 'host' });
-  const live = CONFIG.eras.filter((s) => s.unlockMcap <= st.mcap);
   if (st.edges?.length) {           // live: real transfer graph
     const byAddr = new Map([['0x0000000000000000000000000000000000000000', host]]);
     for (const [from, to] of st.edges) {
@@ -28,22 +27,15 @@ function build(st) {
       const p = byAddr.get(from) || host, pos = place(p.x, p.y, r); if (!pos) continue;
       p.kids++; byAddr.set(to, add({ x: pos[0], y: pos[1], addr: to, parent: p, kids: 0, strain: 'e1', state: 'infected' }));
     }
-  } else {                          // demo: preferential-attachment colonies
-    const total = Math.min(2600, st.infected);
-    const seeds = Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * 7 + r(), d = 18 + r() * 40, x = Math.round(C + Math.cos(a) * d), y = Math.round(C + Math.sin(a) * d);
-      host.kids++; return add({ x, y, addr: fakeAddr(r), parent: host, kids: 0, strain: live[i % live.length].id, state: 'infected' }); });
-    for (let i = 0; cells.length < total && i < total * 3; i++) {
-      const p = r() < 0.5 ? seeds[(r() * seeds.length) | 0] : cells[1 + ((r() * (cells.length - 1)) | 0)];
-      const pos = place(p.x, p.y, r); if (!pos) continue;
-      p.kids++; add({ x: pos[0], y: pos[1], addr: fakeAddr(r), parent: p, kids: 0, strain: p.strain, state: r() < 0.015 ? 'immune' : 'infected' });
-    }
   }
   // order cells by graph depth so the plate "grows"
   cells.forEach((c) => { let d = 0, p = c.parent; while (p) { d++; p = p.parent; } c.depth = d + Math.random(); });
   cells.sort((a, b) => a.depth - b.depth);
   $('#plate-label').textContent = `LATTICE · ${fmt(cells.length - 1)} QUBITS`;
   const top = cells.filter((c) => c.state !== 'host').sort((a, b) => b.kids - a.kids).slice(0, 10);
-  $('#colonies').innerHTML = top.map((c, i) => `<a class="c" href="measure.html?address=${c.addr}"><span class="muted mono">${String(i + 1).padStart(2, '0')}</span><i class="swatch" style="--c:${eraOf(c.strain).color}"></i><span class="mono">${mask(c.addr)}</span><span>${fmt(c.kids)} links</span></a>`).join('');
+  $('#empty').classList.toggle('hide', cells.length > 1);
+  $('#colonies').innerHTML = cells.length > 1 ? '' : '<p class="muted" style="font-size:14px;padding:12px 0">No qubits yet. This list fills with real wallets once the token is live.</p>';
+  if (cells.length > 1) $('#colonies').innerHTML = top.map((c, i) => `<a class="c" href="measure.html?address=${c.addr}"><span class="muted mono">${String(i + 1).padStart(2, '0')}</span><i class="swatch" style="--c:${eraOf(c.strain).color}"></i><span class="mono">${mask(c.addr)}</span><span>${fmt(c.kids)} links</span></a>`).join('');
 }
 
 function colorOf(c) {

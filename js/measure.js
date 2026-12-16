@@ -1,15 +1,11 @@
-import { CONFIG, DEMO, $, esc, fmt, mask, ago, quantumArt, isAddr, balanceOf, ethBalance, rpc, rng, fakeAddr, hashStr, connect, mountChrome, sfx, burst, glitch, TRANSFER, pad } from './common.js';
+import { CONFIG, DEMO, $, esc, fmt, mask, ago, quantumArt, isAddr, balanceOf, ethBalance, rpc, connect, mountChrome, sfx, burst, glitch, TRANSFER, pad } from './common.js';
 
 mountChrome('Measure');
 
 // Walk back through first incoming transfers: who entangled this wallet?
 async function entanglementChain(addr, depth = 4) {
   const chain = [];
-  if (DEMO) {
-    const r = rng(hashStr(addr.toLowerCase()));
-    let cur = addr; for (let i = 0; i < 1 + ((r() * depth) | 0); i++) { const from = i === depth - 1 || r() < 0.25 ? 'pool' : fakeAddr(r); chain.push({ to: cur, from, ts: Date.now() - (i + 1) * r() * 4e7 }); if (from === 'pool') break; cur = from; }
-    return chain;
-  }
+  if (DEMO) return chain; // token not launched: no transfers to trace
   const head = parseInt(await rpc('eth_blockNumber'), 16);
   let cur = addr.toLowerCase();
   for (let i = 0; i < depth; i++) {
@@ -35,8 +31,9 @@ async function measure(addr) {
   $('#out').innerHTML = `<div class="card pad"><span class="live-dot"></span> Collapsing the wavefunction…</div>`;
   try {
     const [bal, eth, chain] = await Promise.all([balanceOf(addr), ethBalance(addr), entanglementChain(addr).catch(() => [])]);
-    const state = bal > 0 ? 'one' : chain.length ? 'mixed' : 'zero';
+    const state = bal == null ? 'pre' : bal > 0 ? 'one' : chain.length ? 'mixed' : 'zero';
     const V = {
+      pre: ['#9a9aa8', 'zero', 'NOT MEASURABLE YET', `The token hasn't launched, so this wallet can't be collapsed to |0⟩ or |1⟩ yet. Below is its real ETH balance on Robinhood Chain.`],
       one: ['#7b3fe4', 'core', '|1⟩ QUBIT', `Collapsed to <b>|1⟩</b>. This wallet holds <b>${fmt(bal)} tokens</b> and is part of the lattice.`],
       mixed: ['#12b5c9', 'zero', 'MIXED STATE', `Held tokens before, holds none now. Collapsed to <b>|0⟩</b>, but its entanglement history stays on chain.`],
       zero: ['#9a9aa8', 'zero', '|0⟩ GROUND STATE', `No tokens found. This wallet sits in the ground state |0⟩.`],
@@ -44,7 +41,7 @@ async function measure(addr) {
     $('#out').innerHTML = `
       <div class="card verdict"><img src="${quantumArt(V[0], { mood: V[1] })}" alt="">
         <div><span class="tag solid" style="--c:${V[0]}">${V[2]}</span><h2 class="mt" style="word-break:break-all">${mask(addr)}</h2><p class="mt">${V[3]}</p>
-          <p class="muted" style="font-size:14px">ETH on Robinhood Chain: <b>${eth == null ? '—' : eth}</b>${DEMO ? ' · token balance is demo data until launch' : ''}</p>
+          <p class="muted" style="font-size:14px">ETH on Robinhood Chain: <b>${eth == null ? '—' : eth}</b></p>
           <div class="row mt">
             <a class="btn violet sm" href="agent.html?q=${encodeURIComponent('Analyze this wallet: ' + addr)}">◉ Ask Q-Agent about it</a>
             <a class="btn ghost sm" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(`I measured my wallet on the ${CONFIG.name} quantum lattice: ${V[2]} ⚛ Robinhood Chain. Measure yours: ${location.origin}${location.pathname}`)}">Share on X</a>

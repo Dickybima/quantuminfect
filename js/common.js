@@ -16,7 +16,6 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 export const hashStr = (str) => { let h = 2166136261; for (const c of String(str)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-export const fakeAddr = (r) => '0x' + Array.from({ length: 40 }, () => '0123456789abcdef'[(r() * 16) | 0]).join('');
 
 export function countTo(el, to, f = fmt) {
   const from = +el.dataset.v || 0; el.dataset.v = to;
@@ -123,7 +122,7 @@ const DEAD = '0x000000000000000000000000000000000000dead';
 export const fromUnits = (hex) => Number(BigInt(hex || '0x0') / 10n ** BigInt(Math.max(0, CONFIG.decimals - 4))) / 1e4;
 
 export async function balanceOf(addr) {
-  if (DEMO) { const r = rng(hashStr(addr.toLowerCase())); return r() < 0.62 ? Math.round(r() * 2_000_000) : 0; }
+  if (DEMO) return null; // token not launched: there is no balance to read
   return fromUnits(await rpc('eth_call', [{ to: CONFIG.token, data: '0x70a08231' + pad(addr) }, 'latest']));
 }
 export async function ethBalance(addr) {
@@ -131,28 +130,28 @@ export async function ethBalance(addr) {
 }
 
 /* =================== data layer =================== */
-// { mcap, qubits, entanglements, avgLinks, decohered, lastBlock, feed:[{type,wallet,from,ts,amount}], edges }
-const T0 = Date.UTC(2026, 11, 1);
+// { launched, mcap, qubits, entanglements, avgLinks, decohered, lastBlock, feed:[{type,wallet,from,ts,amount}], edges }
+// Only real data: before launch every token metric is null.
 let cache = null, cacheAt = 0, headCache = { n: 0, at: 0 };
 
 export async function headBlock() {
   if (Date.now() - headCache.at < 4000) return headCache.n;
   try { headCache = { n: parseInt(await rpc('eth_blockNumber'), 16), at: Date.now(), live: true }; }
-  catch { headCache = { n: (headCache.n || Math.floor(Date.now() / 250) % 1e9) + 8, at: Date.now(), live: false }; }
+  catch { headCache = { n: null, at: Date.now(), live: false }; }
   return headCache.n;
 }
 
-async function demoState() {
-  const now = Date.now(), minutes = (now - T0) / 60000;
-  const qubits = Math.round(1800 + minutes * 0.9 + Math.sin(minutes / 30) * 40);
-  const mcap = 42_000 + minutes * 4.1 + Math.sin(minutes / 7) * 2500;
-  const r = rng(Math.floor(now / 4000));
-  const feed = Array.from({ length: 16 }, (_, i) => {
-    const roll = r(), wallet = fakeAddr(r), from = fakeAddr(r);
-    const type = roll < 0.07 ? 'decohere' : roll < 0.5 ? 'entangle' : 'measure';
-    return { type, wallet, from, ts: now - i * (2500 + r() * 9000), amount: Math.round(r() * 400_000) };
-  });
-  return { demo: true, mcap, qubits, entanglements: Math.round(qubits * 3.4), avgLinks: 2.4 + (minutes % 300) / 160, decohered: Math.round(qubits * 0.012), lastBlock: await headBlock(), feed };
+async function preLaunchState() {
+  return { launched: false, mcap: null, qubits: null, entanglements: null, avgLinks: null, decohered: null, lastBlock: await headBlock(), feed: [], edges: [] };
+}
+
+// Real Robinhood Chain vitals: head block, average block time, txs in the head block, gas price.
+export async function chainStats() {
+  const [head, gas] = await Promise.all([rpc('eth_getBlockByNumber', ['latest', false]), rpc('eth_gasPrice').catch(() => null)]);
+  const n = parseInt(head.number, 16), back = 200;
+  const old = await rpc('eth_getBlockByNumber', ['0x' + (n - back).toString(16), false]).catch(() => null);
+  const blockTime = old ? (parseInt(head.timestamp, 16) - parseInt(old.timestamp, 16)) / back : null;
+  return { block: n, blockTime, txs: head.transactions.length, gasGwei: gas ? Number(BigInt(gas)) / 1e9 : null };
 }
 
 async function liveState() {
@@ -177,12 +176,12 @@ async function liveState() {
     mcap = p?.marketCap || p?.fdv || 0;
   } catch {}
   try { const t = await (await fetch(`${CONFIG.chain.explorer}/api/v2/tokens/${CONFIG.token}`)).json(); if (+t.holders_count) qubits = +t.holders_count; } catch {}
-  return { demo: false, mcap, qubits, entanglements: logs.length, avgLinks: senders.size ? edges.length / senders.size : 0, decohered: burned.size, lastBlock: head, feed: feed.reverse().slice(0, 40), edges };
+  return { launched: true, mcap, qubits, entanglements: logs.length, avgLinks: senders.size ? edges.length / senders.size : 0, decohered: burned.size, lastBlock: head, feed: feed.reverse().slice(0, 40), edges };
 }
 
 export async function getState(force = false) {
   if (!force && cache && Date.now() - cacheAt < 8000) return cache;
-  cache = DEMO ? await demoState() : await liveState().catch((e) => (console.warn('live data failed, using demo', e), demoState()));
+  cache = DEMO ? await preLaunchState() : await liveState().catch((e) => (console.warn('live data failed', e), preLaunchState()));
   cacheAt = Date.now(); return cache;
 }
 
@@ -225,8 +224,7 @@ export function mountChrome(active, { bubble = true } = {}) {
       <div><h4>Coin</h4><a href="${esc(CONFIG.chartUrl || '#')}" target="_blank" rel="noopener">Chart</a><a href="${esc(CONFIG.x || '#')}" target="_blank" rel="noopener">X / Twitter</a><a href="#" id="add-chain">Add Robinhood Chain</a></div>
     </div></div>
     <div class="foot-base"><span class="ca" id="foot-ca">⧉ <span class="mono">${DEMO ? 'contract address: coming soon' : esc(CONFIG.token)}</span></span>
-      <span class="muted">${esc(CONFIG.name)} is a community project with no intrinsic value. Not financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>
-  ${DEMO ? '<div class="demo-pill" title="Set CONFIG.token in js/config.js to go live">DEMO DATA</div>' : ''}`);
+      <span class="muted">${esc(CONFIG.name)} is a community project with no intrinsic value. Not financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>`);
   $('#burger').onclick = () => $('#nav').classList.toggle('open');
   $('#mute').onclick = (e) => { muted = !muted; localStorage.qMute = muted ? '1' : '0'; e.currentTarget.textContent = muted ? '🔇' : '🔊'; sfx('click'); };
   $('#foot-ca').onclick = () => !DEMO && copy(CONFIG.token, 'Contract copied');

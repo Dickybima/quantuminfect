@@ -27,7 +27,7 @@ Jangan pernah menaruh API key di file JS frontend.
 
 ## Saat token launch
 Edit `js/config.js`: `token` (alamat kontrak), `chartUrl`, `x`, `telegram`. (`buyUrl` dan `eras` masih ada di config tapi tidak ditampilkan.)
-Selama `token` kosong, situs berjalan dalam **mode DEMO** (data simulasi + badge "DEMO DATA").
+Selama `token` kosong, situs hanya menampilkan data asli Robinhood Chain (blok, block time, transaksi, gas). Data token (market cap, holder, lattice) baru muncul setelah alamat kontrak diisi. Tidak ada data simulasi.
 
 ## Jalankan lokal
 ```bash

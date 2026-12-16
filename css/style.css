@@ -323,3 +323,6 @@ img.glitching { animation: glitch-img .42s steps(2) both; }
 .explain b { color: var(--ink); }
 .bloch .bl { position: absolute; left: 50%; transform: translateX(-50%); font: 700 18px var(--mono); background: #fff; padding: 0 6px; z-index: 1; }
 .bloch .bl0 { top: 12px; } .bloch .bl1 { bottom: 12px; }
+.plate-empty { position: absolute; inset: 0; display: grid; place-content: start center; padding-top: 24% !important; text-align: center; gap: 8px; padding: 40px; pointer-events: none; }
+.plate-empty b { font: 13px var(--px); }
+.plate-empty span { color: var(--muted); max-width: 320px; margin: 0 auto; }

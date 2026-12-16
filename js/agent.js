@@ -8,18 +8,23 @@ const T = CONFIG.ticker;
 export const TOOLS = {
   async lattice_stats() {
     const st = await getState();
+    if (!st.launched) return {
+      label: 'lattice_stats()',
+      summary: `token not launched · block #${st.lastBlock == null ? '—' : fmt(st.lastBlock)}`,
+      data: { token_launched: false, note: 'No token stats exist yet (no market cap, holders or transfers). Do not invent any.', robinhood_chain_block: st.lastBlock },
+    };
     return {
       label: 'lattice_stats()',
       summary: `mcap ${money(st.mcap)} · ${fmt(st.qubits)} qubits · block #${fmt(st.lastBlock)}`,
-      data: { market_cap_usd: Math.round(st.mcap), qubits_holders: st.qubits, entanglements_transfers: st.entanglements, avg_links_per_sender: +st.avgLinks.toFixed(2), decohered_burners: st.decohered, robinhood_chain_block: st.lastBlock, demo_data: st.demo },
+      data: { token_launched: true, market_cap_usd: Math.round(st.mcap), qubits_holders: st.qubits, entanglements_transfers: st.entanglements, avg_links_per_sender: +st.avgLinks.toFixed(2), decohered_burners: st.decohered, robinhood_chain_block: st.lastBlock },
     };
   },
   async measure_wallet(addr) {
     const [bal, eth] = await Promise.all([balanceOf(addr), ethBalance(addr)]);
     return {
       label: `measure_wallet(${mask(addr)})`,
-      summary: bal > 0 ? `|1⟩ · ${fmt(bal)} tokens` : `|0⟩ · no tokens`,
-      data: { address: addr, state: bal > 0 ? '|1> (holder)' : '|0> (not holding)', qnft_balance: bal, eth_balance: eth, explorer: `${CONFIG.chain.explorer}/address/${addr}`, demo_data: DEMO },
+      summary: bal == null ? `${eth == null ? '—' : eth} ETH · token not launched` : bal > 0 ? `|1⟩ · ${fmt(bal)} tokens` : `|0⟩ · no tokens`,
+      data: { address: addr, token_launched: bal != null, state: bal == null ? 'unknown (token not launched yet)' : bal > 0 ? '|1> (holder)' : '|0> (not holding)', token_balance: bal, eth_balance: eth, explorer: `${CONFIG.chain.explorer}/address/${addr}` },
     };
   },
   async chain_head() {
@@ -42,7 +47,7 @@ function systemPrompt() {
   return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name}, a quantum-themed community project on ${CONFIG.chain.name} (Ethereum L2 built on Arbitrum tech, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
 Lore: every wallet is a qubit. Holding the project token = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
 Site pages: Quantum Lab (single-qubit circuit simulator with H, X, Y, Z, S, T gates and measurement), Lattice map, Measure wallet, Q-Agent.
-${DEMO ? 'The token is NOT launched yet: the contract address is not published and the site shows demo data. Never invent a contract address.' : `Contract: ${CONFIG.token}.`}
+${DEMO ? 'The token is NOT launched yet: no contract address, market cap, holder or transfer data exists. Never invent a contract address or any token numbers.' : `Contract: ${CONFIG.token}.`}
 Style: friendly, sharp, a little playful, use quantum metaphors but keep explanations scientifically correct. Short answers (under 140 words) unless asked for depth. Use **bold** for key terms. Always reply in the same language the user writes in (e.g. Indonesian if they write Indonesian).
 Rules: never give financial advice or price predictions; remind that the project token has no intrinsic value when people ask about profit. Never mention or invent a token ticker or symbol; just say "the token". Only use numbers from TOOL RESULTS; if data is demo data, say so.`;
 }
@@ -84,10 +89,11 @@ function offline(text, results) {
   const id = isID(text), L = id ? 'id' : 'en', parts = [];
   for (const r of results) {
     const d = r.data;
-    if (d.address) parts.push(id ? `Wallet ${mask(d.address)} terukur di **${d.state}**: ${fmt(d.qnft_balance)} tokens${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.` : `Wallet ${mask(d.address)} collapsed to **${d.state}**: ${fmt(d.qnft_balance)} tokens${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.`);
+    if (d.address && !d.token_launched) parts.push(id ? `Wallet ${mask(d.address)} punya **${d.eth_balance ?? '—'} ETH** di Robinhood Chain. Saldo token belum bisa diukur karena token belum diluncurkan.` : `Wallet ${mask(d.address)} holds **${d.eth_balance ?? '—'} ETH** on Robinhood Chain. Its token state can't be measured yet: the token hasn't launched.`);
+    else if (d.address) parts.push(id ? `Wallet ${mask(d.address)} terukur di **${d.state}**: ${fmt(d.token_balance)} token${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.` : `Wallet ${mask(d.address)} collapsed to **${d.state}**: ${fmt(d.token_balance)} tokens${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.`);
+    else if (d.token_launched === false) parts.push(id ? `Token belum diluncurkan, jadi belum ada data market cap atau holder. Robinhood Chain sekarang di blok **#${d.robinhood_chain_block == null ? '—' : fmt(d.robinhood_chain_block)}**.` : `The token hasn't launched yet, so there is no market cap or holder data. Robinhood Chain is at block **#${d.robinhood_chain_block == null ? '—' : fmt(d.robinhood_chain_block)}**.`);
     else if (d.market_cap_usd != null) parts.push(id ? `Lattice saat ini: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubit, blok #${fmt(d.robinhood_chain_block)}.` : `Lattice right now: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubits, block #${fmt(d.robinhood_chain_block)}.`);
     else if (d.latest_block) parts.push(id ? `${d.chain} (ID ${d.chain_id}) ada di blok **#${fmt(d.latest_block)}**.` : `${d.chain} (ID ${d.chain_id}) is at block **#${fmt(d.latest_block)}**.`);
-    if (d.demo_data) parts.push(id ? '_(data demo: token belum diluncurkan)_' : '_(demo data: token not launched yet)_');
   }
   const hit = KB.find(([re]) => re.test(text));
   if (hit) parts.push(hit[1][L]);
