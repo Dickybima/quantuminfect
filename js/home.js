@@ -18,7 +18,7 @@ $('#principle-grid').innerHTML = PRINCIPLES.map(([i, h, p], k) => `<div class="c
 const TOK = [['Liquidity pool', 85, '#7b3fe4'], ['Community quests', 8, '#12b5c9'], ['CEX & marketing', 5, '#2fcf4f'], ['Dev (locked)', 2, '#e0384f']];
 let off = 25, svg = '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#12121a" stroke-width="7"/>';
 for (const [, v, c] of TOK) { svg += `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="${v} ${100 - v}" stroke-dashoffset="${off}"/>`; off -= v; }
-svg += `<text x="21" y="22" text-anchor="middle" font-size="3.2" font-family="Press Start 2P">$${esc(CONFIG.ticker)}</text>`;
+svg += `<text x="21" y="22" text-anchor="middle" font-size="3" font-family="Press Start 2P">SUPPLY</text>`;
 $('#donut').innerHTML = svg;
 $('#tlist').innerHTML = TOK.map(([n, v, c]) => `<div><span><i class="swatch" style="--c:${c}"></i>&nbsp; ${n}</span><b>${v}%</b></div>`).join('');
 $('#pills').innerHTML = [`Supply ${fmt(CONFIG.supply)}`, 'Tax 0 / 0', 'LP burned', 'Robinhood Chain · 4663', 'Gas: ETH'].map((t) => `<span class="tag">${t}</span>`).join('');

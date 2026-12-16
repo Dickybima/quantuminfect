@@ -226,7 +226,7 @@ export function mountChrome(active, { bubble = true } = {}) {
       <div><h4>Coin</h4><a href="${esc(CONFIG.chartUrl || '#')}" target="_blank" rel="noopener">Chart</a><a href="${esc(CONFIG.x || '#')}" target="_blank" rel="noopener">X / Twitter</a><a href="#" id="add-chain">Add Robinhood Chain</a></div>
     </div></div>
     <div class="foot-base"><span class="ca" id="foot-ca">⧉ <span class="mono">${DEMO ? 'contract address: coming soon' : esc(CONFIG.token)}</span></span>
-      <span class="muted">$${T} is a meme coin with no intrinsic value. Not financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>
+      <span class="muted">${esc(CONFIG.name)} is a community project with no intrinsic value. Not financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>
   ${DEMO ? '<div class="demo-pill" title="Set CONFIG.token in js/config.js to go live">DEMO DATA</div>' : ''}`);
   $('#burger').onclick = () => $('#nav').classList.toggle('open');
   $('#mute').onclick = (e) => { muted = !muted; localStorage.qMute = muted ? '1' : '0'; e.currentTarget.textContent = muted ? '🔇' : '🔊'; sfx('click'); };
@@ -241,7 +241,7 @@ export function mountChrome(active, { bubble = true } = {}) {
 export function feedText(e, { links = true } = {}) {
   const w = (a) => links ? `<a class="mono" href="measure.html?address=${a}">${mask(a)}</a>` : `<span class="mono">${mask(a)}</span>`;
   return {
-    measure: `${w(e.wallet)} measured <b class="q">|1⟩</b> <span class="muted">· ${fmt(e.amount)} $${esc(CONFIG.ticker)}</span>`,
+    measure: `${w(e.wallet)} measured <b class="q">|1⟩</b> <span class="muted">· ${fmt(e.amount)} tokens</span>`,
     entangle: `${w(e.from)} <b style="color:var(--cy)">⇌</b> ${w(e.wallet)} <span class="muted">· entangled</span>`,
     decohere: `${w(e.wallet)} <b class="bad">decohered</b> <span class="muted">· burned ${fmt(e.amount)}</span>`,
   }[e.type] || esc(e.type);

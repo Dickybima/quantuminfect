@@ -18,7 +18,7 @@ export const TOOLS = {
     const [bal, eth] = await Promise.all([balanceOf(addr), ethBalance(addr)]);
     return {
       label: `measure_wallet(${mask(addr)})`,
-      summary: bal > 0 ? `|1⟩ · ${fmt(bal)} $${T}` : `|0⟩ · no $${T}`,
+      summary: bal > 0 ? `|1⟩ · ${fmt(bal)} tokens` : `|0⟩ · no tokens`,
       data: { address: addr, state: bal > 0 ? '|1> (holder)' : '|0> (not holding)', qnft_balance: bal, eth_balance: eth, explorer: `${CONFIG.chain.explorer}/address/${addr}`, demo_data: DEMO },
     };
   },
@@ -39,12 +39,12 @@ function pickTools(text) {
 
 /* ---------------- prompt ---------------- */
 function systemPrompt() {
-  return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name} ($${T}), a quantum-themed community token on ${CONFIG.chain.name} (Ethereum L2 built on Arbitrum tech, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
-Lore: every wallet is a qubit. Holding $${T} = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
+  return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name}, a quantum-themed community project on ${CONFIG.chain.name} (Ethereum L2 built on Arbitrum tech, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
+Lore: every wallet is a qubit. Holding the project token = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
 Site pages: Quantum Lab (single-qubit circuit simulator with H, X, Y, Z, S, T gates and measurement), Lattice map, Measure wallet, Q-Agent.
 ${DEMO ? 'The token is NOT launched yet: the contract address is not published and the site shows demo data. Never invent a contract address.' : `Contract: ${CONFIG.token}.`}
 Style: friendly, sharp, a little playful, use quantum metaphors but keep explanations scientifically correct. Short answers (under 140 words) unless asked for depth. Use **bold** for key terms. Always reply in the same language the user writes in (e.g. Indonesian if they write Indonesian).
-Rules: never give financial advice or price predictions; remind that $${T} is a meme coin with no intrinsic value when people ask about profit. Only use numbers from TOOL RESULTS; if data is demo data, say so.`;
+Rules: never give financial advice or price predictions; remind that the project token has no intrinsic value when people ask about profit. Never mention or invent a token ticker or symbol; just say "the token". Only use numbers from TOOL RESULTS; if data is demo data, say so.`;
 }
 
 /* ---------------- backends ---------------- */
@@ -73,9 +73,9 @@ const KB = [
   [/\blab\b|simulat/i, { en: 'The **Quantum Lab** is a real single-qubit simulator. Apply **H, X, Y, Z, S, T** gates (true 2×2 unitaries), watch the state move on the **Bloch sphere**, measure it, or run **1000 shots** to see the odds. Try the ready-made experiments like *Interference* (H·H) or *Phase kick* (H·Z·H = X).', id: '**Quantum Lab** adalah simulator 1 qubit sungguhan. Terapkan gerbang **H, X, Y, Z, S, T** (matriks unitary 2×2 asli), lihat state bergerak di **Bloch sphere**, ukur, atau jalankan **1000 shots** untuk melihat peluangnya. Coba eksperimen siap pakai seperti *Interference* (H·H) atau *Phase kick* (H·Z·H = X).' }],
   [/gate|gerbang|hadamard|pauli/i, { en: 'Quantum **gates** rotate the qubit on the Bloch sphere. **X** flips |0⟩↔|1⟩, **Z** flips the phase, **H** (Hadamard) creates superposition, **S** and **T** add quarter and eighth turns of phase. All of them are in the Quantum Lab.', id: '**Gerbang kuantum** memutar qubit di Bloch sphere. **X** membalik |0⟩↔|1⟩, **Z** membalik fase, **H** (Hadamard) membuat superposisi, **S** dan **T** menambah seperempat dan seperdelapan putaran fase. Semuanya ada di Quantum Lab.' }],
   [/robinhood|chain|network|jaringan|4663/i, { en: `**${CONFIG.chain.name}** is an Ethereum Layer 2 built on Arbitrum tech. Chain ID **${CONFIG.chain.id}**, gas in **ETH**, explorer ${CONFIG.chain.explorer}. Use "Add Robinhood Chain" in the footer to add it to your wallet.`, id: `**${CONFIG.chain.name}** adalah Layer 2 Ethereum yang dibangun dengan teknologi Arbitrum. Chain ID **${CONFIG.chain.id}**, gas pakai **ETH**, explorer ${CONFIG.chain.explorer}. Pakai tombol "Add Robinhood Chain" di footer untuk menambahkannya ke wallet.` }],
-  [/buy|beli|swap|how to get|cara/i, { en: `1. Get an EVM wallet (MetaMask, Rabby).\n2. Add Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH onto it.\n4. Swap ETH for $${T} on a Robinhood Chain DEX${DEMO ? ' once the contract is published (it isn\'t yet)' : ''}.\nNot financial advice.`, id: `1. Siapkan wallet EVM (MetaMask, Rabby).\n2. Tambahkan Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH ke sana.\n4. Swap ETH ke $${T} di DEX Robinhood Chain${DEMO ? ' setelah kontrak dirilis (belum dirilis)' : ''}.\nBukan saran finansial.` }],
+  [/buy|beli|swap|how to get|cara/i, { en: `1. Get an EVM wallet (MetaMask, Rabby).\n2. Add Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH onto it.\n4. Swap ETH for the token on a Robinhood Chain DEX${DEMO ? ' once the contract is published (it isn\'t yet)' : ''}.\nNot financial advice.`, id: `1. Siapkan wallet EVM (MetaMask, Rabby).\n2. Tambahkan Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH ke sana.\n4. Swap ETH ke token di DEX Robinhood Chain${DEMO ? ' setelah kontrak dirilis (belum dirilis)' : ''}.\nBukan saran finansial.` }],
   [/contract|kontrak|\bca\b/i, { en: DEMO ? 'The contract address hasn\'t been published yet. Only trust the address shown on this site and the official X account.' : `Contract: \`${CONFIG.token}\``, id: DEMO ? 'Alamat kontrak belum dirilis. Hanya percayai alamat yang tampil di situs ini dan akun X resmi.' : `Kontrak: \`${CONFIG.token}\`` }],
-  [/tokenomic|supply|pajak|tax/i, { en: `Supply **${fmt(CONFIG.supply)} $${T}**. 85% liquidity pool, 8% community quests, 5% CEX & marketing, 2% dev (locked). 0/0 tax, LP burned.`, id: `Supply **${fmt(CONFIG.supply)} $${T}**. 85% liquidity pool, 8% quest komunitas, 5% CEX & marketing, 2% dev (dikunci). Pajak 0/0, LP dibakar.` }],
+  [/tokenomic|supply|pajak|tax/i, { en: `Supply **${fmt(CONFIG.supply)} tokens**. 85% liquidity pool, 8% community quests, 5% CEX & marketing, 2% dev (locked). 0/0 tax, LP burned.`, id: `Supply **${fmt(CONFIG.supply)} tokens**. 85% liquidity pool, 8% quest komunitas, 5% CEX & marketing, 2% dev (dikunci). Pajak 0/0, LP dibakar.` }],
   [/who are you|siapa kamu|what can you|bisa apa|help|bantuan/i, { en: `I'm **${CONFIG.agent.name}**, the research agent of ${CONFIG.name}. I can explain quantum physics and computing, read live ${CONFIG.chain.name} data, measure any wallet (paste a 0x address), and walk you through the project.`, id: `Aku **${CONFIG.agent.name}**, agent riset ${CONFIG.name}. Aku bisa menjelaskan fisika dan komputasi kuantum, membaca data live ${CONFIG.chain.name}, mengukur wallet apa pun (tempel alamat 0x), dan memandu kamu soal proyek ini.` }],
 ];
 const isID = (s) => /\b(apa|gimana|bagaimana|kenapa|mengapa|itu|yang|aku|saya|kamu|cara|jelaskan|tolong|berapa|apakah|dong|ini)\b/i.test(s);
@@ -84,7 +84,7 @@ function offline(text, results) {
   const id = isID(text), L = id ? 'id' : 'en', parts = [];
   for (const r of results) {
     const d = r.data;
-    if (d.address) parts.push(id ? `Wallet ${mask(d.address)} terukur di **${d.state}**: ${fmt(d.qnft_balance)} $${T}${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.` : `Wallet ${mask(d.address)} collapsed to **${d.state}**: ${fmt(d.qnft_balance)} $${T}${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.`);
+    if (d.address) parts.push(id ? `Wallet ${mask(d.address)} terukur di **${d.state}**: ${fmt(d.qnft_balance)} tokens${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.` : `Wallet ${mask(d.address)} collapsed to **${d.state}**: ${fmt(d.qnft_balance)} tokens${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.`);
     else if (d.market_cap_usd != null) parts.push(id ? `Lattice saat ini: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubit, blok #${fmt(d.robinhood_chain_block)}.` : `Lattice right now: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubits, block #${fmt(d.robinhood_chain_block)}.`);
     else if (d.latest_block) parts.push(id ? `${d.chain} (ID ${d.chain_id}) ada di blok **#${fmt(d.latest_block)}**.` : `${d.chain} (ID ${d.chain_id}) is at block **#${fmt(d.latest_block)}**.`);
     if (d.demo_data) parts.push(id ? '_(data demo: token belum diluncurkan)_' : '_(demo data: token not launched yet)_');

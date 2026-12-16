@@ -37,9 +37,9 @@ async function measure(addr) {
     const [bal, eth, chain] = await Promise.all([balanceOf(addr), ethBalance(addr), entanglementChain(addr).catch(() => [])]);
     const state = bal > 0 ? 'one' : chain.length ? 'mixed' : 'zero';
     const V = {
-      one: ['#7b3fe4', 'core', '|1⟩ QUBIT', `Collapsed to <b>|1⟩</b>. This wallet holds <b>${fmt(bal)} $${esc(CONFIG.ticker)}</b> and is part of the lattice.`],
-      mixed: ['#12b5c9', 'zero', 'MIXED STATE', `Held $${esc(CONFIG.ticker)} before, holds none now. Collapsed to <b>|0⟩</b>, but its entanglement history stays on chain.`],
-      zero: ['#9a9aa8', 'zero', '|0⟩ GROUND STATE', `No $${esc(CONFIG.ticker)} found. This wallet sits in the ground state |0⟩.`],
+      one: ['#7b3fe4', 'core', '|1⟩ QUBIT', `Collapsed to <b>|1⟩</b>. This wallet holds <b>${fmt(bal)} tokens</b> and is part of the lattice.`],
+      mixed: ['#12b5c9', 'zero', 'MIXED STATE', `Held tokens before, holds none now. Collapsed to <b>|0⟩</b>, but its entanglement history stays on chain.`],
+      zero: ['#9a9aa8', 'zero', '|0⟩ GROUND STATE', `No tokens found. This wallet sits in the ground state |0⟩.`],
     }[state];
     $('#out').innerHTML = `
       <div class="card verdict"><img src="${quantumArt(V[0], { mood: V[1] })}" alt="">
@@ -47,7 +47,7 @@ async function measure(addr) {
           <p class="muted" style="font-size:14px">ETH on Robinhood Chain: <b>${eth == null ? '—' : eth}</b>${DEMO ? ' · token balance is demo data until launch' : ''}</p>
           <div class="row mt">
             <a class="btn violet sm" href="agent.html?q=${encodeURIComponent('Analyze this wallet: ' + addr)}">◉ Ask Q-Agent about it</a>
-            <a class="btn ghost sm" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(`I measured my wallet on the $${CONFIG.ticker} quantum lattice: ${V[2]} ⚛ Robinhood Chain. Measure yours: ${location.origin}${location.pathname}`)}">Share on X</a>
+            <a class="btn ghost sm" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(`I measured my wallet on the ${CONFIG.name} quantum lattice: ${V[2]} ⚛ Robinhood Chain. Measure yours: ${location.origin}${location.pathname}`)}">Share on X</a>
             <a class="btn ghost sm" target="_blank" rel="noopener" href="${CONFIG.chain.explorer}/address/${addr}">Explorer</a></div></div></div>
       ${chain.length ? `<div class="card pad chain"><h3>Entanglement chain</h3><p class="muted" style="font-size:14px">Who passed the state to whom, walking back to the pool.</p>
         ${chain.map((c) => `<div class="chain-row"><span class="mono">${mask(c.to)}</span><span class="arrow">⇌</span>${c.from === 'pool' || /^0x0+$/.test(c.from) ? '<b class="q">the pool (first measurement)</b>' : `<a class="mono link" href="?address=${c.from}">${mask(c.from)}</a>`}<span class="muted" style="margin-left:auto">${ago(c.ts)}</span></div>`).join('')}</div>` : ''}`;

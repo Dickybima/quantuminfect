@@ -1,4 +1,4 @@
-# Quantum Infect ($QNFT)
+# Quantum Infect
 
 The quantum layer of **Robinhood Chain** (chain ID 4663, gas ETH). Every wallet is a qubit, every transfer is entanglement, and an AI agent (**Q-AGENT**) watches the lattice.
 Situs statis (HTML/CSS/JS) + satu fungsi serverless opsional untuk agent. Deploy paling mudah ke **Vercel**.
@@ -9,7 +9,7 @@ Situs statis (HTML/CSS/JS) + satu fungsi serverless opsional untuk agent. Deploy
 | `index.html` | Hero qubit, statistik live, 4 prinsip kuantum, Q-Agent, log pengukuran, Quantum Lab, tokenomics, cara bergabung |
 | `agent.html` | **Q-AGENT**: chat AI dengan tool on-chain (`lattice_stats`, `measure_wallet`, `chain_head`, add network). Juga tersedia sebagai tombol mengambang di semua halaman |
 | `lab.html` | Simulator 1 qubit sungguhan: gate H, X, Y, Z, S, T, Bloch sphere, measure, histogram 1000 shots, eksperimen siap jalan |
-| `measure.html` | Ukur wallet: \|0⟩ / \|1⟩, saldo $QNFT & ETH, rantai entanglement |
+| `measure.html` | Ukur wallet: \|0⟩ / \|1⟩, saldo token & ETH, rantai entanglement |
 | `map.html` | Lattice map: koloni qubit, tooltip, filter, top entanglers |
 
 `check.html` dan `cure.html` hanya redirect ke `measure.html` / `lab.html`. File `js/check.js` dan `js/cure.js` sudah tidak dipakai dan boleh dihapus.

@@ -83,7 +83,7 @@ cv.addEventListener('pointermove', (e) => {
   hover = pick(e); const tip = $('#tip');
   if (!hover) return tip.classList.add('hide');
   const s = eraOf(hover.strain);
-  tip.innerHTML = hover.state === 'host' ? `<b>The core</b><br>$${esc(CONFIG.ticker)} liquidity pool` : `<span class="mono">${mask(hover.addr)}</span><br><b style="color:${hover.state === 'immune' ? '#9a9aa8' : s.color}">${hover.state === 'immune' ? 'DECOHERED' : '|1⟩ qubit'}</b> · ${fmt(hover.kids)} links<br><span style="opacity:.7">from ${hover.parent?.state === 'host' ? 'the pool' : mask(hover.parent?.addr)}</span>`;
+  tip.innerHTML = hover.state === 'host' ? `<b>The core</b><br>liquidity pool` : `<span class="mono">${mask(hover.addr)}</span><br><b style="color:${hover.state === 'immune' ? '#9a9aa8' : s.color}">${hover.state === 'immune' ? 'DECOHERED' : '|1⟩ qubit'}</b> · ${fmt(hover.kids)} links<br><span style="opacity:.7">from ${hover.parent?.state === 'host' ? 'the pool' : mask(hover.parent?.addr)}</span>`;
   tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; tip.classList.remove('hide');
 });
 cv.addEventListener('pointerleave', () => { hover = null; $('#tip').classList.add('hide'); });

@@ -30,7 +30,7 @@ export function createChat(root, { compact = false } = {}) {
   let history = load(), busy = false;
 
   const bubble = (role, html, cls = '') => { const d = document.createElement('div'); d.className = `msg ${role} ${cls}`; d.innerHTML = role === 'assistant' ? `<img class="pixel" src="${avatar}" alt=""><div class="body">${html}</div>` : `<div class="body">${html}</div>`; log.append(d); log.scrollTop = log.scrollHeight; return d; };
-  const greet = () => bubble('assistant', md(`Hey, I'm **${CONFIG.agent.name}**. Ask me anything about quantum physics, quantum computing or $${CONFIG.ticker}. Paste any 0x wallet and I'll measure it live on ${CONFIG.chain.name}.\n\nBisa juga pakai Bahasa Indonesia.`));
+  const greet = () => bubble('assistant', md(`Hey, I'm **${CONFIG.agent.name}**. Ask me anything about quantum physics, quantum computing or ${CONFIG.name}. Paste any 0x wallet and I'll measure it live on ${CONFIG.chain.name}.\n\nBisa juga pakai Bahasa Indonesia.`));
   const render = () => { log.innerHTML = ''; greet(); history.forEach((m) => bubble(m.role, m.role === 'user' ? esc(m.content) : md(m.content) + (m.via ? `<span class="via-tag">via ${esc(m.via)}</span>` : ''))); renderSugg(); };
   const renderSugg = () => { sugg.innerHTML = history.length ? '' : SUGGESTIONS.map((s) => `<button type="button">${esc(s)}</button>`).join(''); };
   sugg.onclick = (e) => { const b = e.target.closest('button'); if (b) send(b.textContent); };
