@@ -12,7 +12,7 @@ export const CONFIG = {
 
   buyUrl: '',           // DEX swap link
   chartUrl: '',         // DexScreener / chart link
-  x: 'https://x.com/',  // project X account
+  x: '',               // project X profile, e.g. 'https://x.com/yourproject' (link shows in the footer once set)
   telegram: '',
 
   chain: {

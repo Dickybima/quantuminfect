@@ -212,6 +212,7 @@ export async function ensureChain() {
 const NAV = [['index.html', 'Home'], ['index.html#principles', 'Principles'], ['lab.html', 'Quantum Lab'], ['map.html', 'Lattice'], ['scan.html', 'Scanner'], ['agent.html', 'Q-Agent']];
 export function mountChrome(active, { bubble = true } = {}) {
   const logo = quantumArt();
+  const hasX = /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/?$/.test(CONFIG.x || ''); // only a real profile link
   const T = esc(CONFIG.ticker);
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="nav-bar"><div class="nav-in">
@@ -228,13 +229,13 @@ export function mountChrome(active, { bubble = true } = {}) {
     <div class="foot-links">
       <div><h4>Quantum</h4><a href="index.html#principles">Principles</a><a href="lab.html">Quantum Lab</a><a href="map.html">Lattice map</a></div>
       <div><h4>Tools</h4><a href="agent.html">Q-Agent</a><a href="scan.html">Token Scanner</a></div>
-      <div><h4>Coin</h4><a href="${esc(CONFIG.chartUrl || '#')}" target="_blank" rel="noopener">Chart</a><a href="${esc(CONFIG.x || '#')}" target="_blank" rel="noopener">X / Twitter</a><a href="#" id="add-chain">Add Robinhood Chain</a></div>
+      <div><h4>Network</h4><a href="#" id="add-chain">Add Robinhood Chain</a><a href="${esc(CONFIG.chain.explorer)}" target="_blank" rel="noopener">Block explorer</a>${hasX ? `<a href="${esc(CONFIG.x)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}${!DEMO && CONFIG.chartUrl ? `<a href="${esc(CONFIG.chartUrl)}" target="_blank" rel="noopener">Chart</a>` : ''}</div>
     </div></div>
-    <div class="foot-base"><span class="ca" id="foot-ca">⧉ <span class="mono">${DEMO ? 'contract address: coming soon' : esc(CONFIG.token)}</span></span>
-      <span class="muted">${esc(CONFIG.name)} is a community project with no intrinsic value. Not financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>`);
+    <div class="foot-base">${DEMO ? '' : `<span class="ca" id="foot-ca">⧉ <span class="mono">${esc(CONFIG.token)}</span></span>`}
+      <span class="muted">${esc(CONFIG.name)} is an independent community project. Nothing here is financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>`);
   $('#burger').onclick = () => $('#nav').classList.toggle('open');
   $('#mute').onclick = (e) => { muted = !muted; localStorage.qMute = muted ? '1' : '0'; e.currentTarget.textContent = muted ? '🔇' : '🔊'; sfx('click'); };
-  $('#foot-ca').onclick = () => !DEMO && copy(CONFIG.token, 'Contract copied');
+  if (!DEMO) $('#foot-ca').onclick = () => copy(CONFIG.token, 'Contract copied');
   $('#add-chain').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Robinhood Chain ready')).catch(() => toast('Request rejected', true)); };
   $$('[data-glitch]').forEach((el) => el.addEventListener('mouseenter', () => glitch(el)));
   setInterval(() => { const g = $$('[data-glitch]'); g.length && glitch(g[(Math.random() * g.length) | 0]); }, 4200);
