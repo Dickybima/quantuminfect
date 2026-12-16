@@ -202,7 +202,7 @@ export async function ensureChain() {
   }
 }
 
-/* =================== chrome (nav, ticker, footer, agent bubble) =================== */
+/* =================== chrome (nav, footer, agent bubble) =================== */
 const NAV = [['index.html', 'Home'], ['index.html#principles', 'Principles'], ['lab.html', 'Quantum Lab'], ['map.html', 'Lattice'], ['measure.html', 'Measure'], ['agent.html', 'Q-Agent']];
 export function mountChrome(active, { bubble = true } = {}) {
   const logo = quantumArt();
@@ -215,8 +215,7 @@ export function mountChrome(active, { bubble = true } = {}) {
       <button class="icon-btn" id="mute" title="Sound">${muted ? '🔇' : '🔊'}</button>
       <a class="btn cyan sm nav-cure" href="agent.html">◉ Ask Q-Agent</a>
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
-    </div></div></header>
-  <div class="ticker" aria-label="Live measurements"><span class="ticker-label"><i class="live-dot"></i>LIVE</span><div class="ticker-win"><div class="ticker-track" id="ticker"><span class="muted">Reading the lattice…</span></div></div></div>`);
+    </div></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="foot"><div class="foot-in">
     <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum layer of Robinhood Chain.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
@@ -235,7 +234,6 @@ export function mountChrome(active, { bubble = true } = {}) {
   $$('[data-glitch]').forEach((el) => el.addEventListener('mouseenter', () => glitch(el)));
   setInterval(() => { const g = $$('[data-glitch]'); g.length && glitch(g[(Math.random() * g.length) | 0]); }, 4200);
   if (bubble) import('./agent-widget.js').then((m) => m.mountBubble());
-  refreshTicker(); setInterval(refreshTicker, 10000);
 }
 
 export function feedText(e, { links = true } = {}) {
@@ -245,9 +243,4 @@ export function feedText(e, { links = true } = {}) {
     entangle: `${w(e.from)} <b style="color:var(--cy)">⇌</b> ${w(e.wallet)} <span class="muted">· entangled</span>`,
     decohere: `${w(e.wallet)} <b class="bad">decohered</b> <span class="muted">· burned ${fmt(e.amount)}</span>`,
   }[e.type] || esc(e.type);
-}
-async function refreshTicker() {
-  const st = await getState().catch(() => null); if (!st) return;
-  const html = st.feed.slice(0, 12).map((e) => `<span>${feedText(e)} <span class="muted">${ago(e.ts)}</span></span><i class="tk-sep"></i>`).join('');
-  $('#ticker').innerHTML = html + html;
 }
