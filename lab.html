@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Lab · QUANTUM INFECT</title>
+<meta name="description" content="Run a real single-qubit simulator: apply H, X, Y, Z, S and T gates, watch the Bloch sphere and measure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="page-head sec-head"><div class="kicker">Quantum Lab</div><h1 class="page-title" data-glitch>One qubit, real math</h1>
+    <p class="muted mt">This is an actual state-vector simulator. Every gate is the real 2×2 unitary matrix. Build a circuit, watch the state move on the Bloch sphere, then measure it.</p></div>
+  <div class="lab-grid">
+    <div class="card bloch"><span class="bl bl0">|0⟩</span><span class="bl bl1">|1⟩</span><canvas id="bloch" width="140" height="140"></canvas><div class="plate-label" id="bloch-label">BLOCH SPHERE</div></div>
+    <div class="grid" style="gap:18px">
+      <div class="card pad">
+        <h3>Gates</h3>
+        <div class="gates mt" id="gates"></div>
+        <div class="row mt"><button class="btn violet" id="measure">👁 Measure</button><button class="btn cyan" id="shots">Run 1000 shots</button><button class="btn ghost" id="reset">⟲ Reset to |0⟩</button></div>
+      </div>
+      <div class="circuit" id="circuit"><span class="q0">q₀ |0⟩</span></div>
+      <div class="card pad">
+        <div class="row spread"><h3>State</h3><span class="amps" id="amps"></span></div>
+        <div class="prob"><span>|0⟩</span><div class="bar" style="--c:#12121a"><i id="p0"></i></div><span id="p0t"></span></div>
+        <div class="prob"><span>|1⟩</span><div class="bar"><i id="p1"></i></div><span id="p1t"></span></div>
+        <p class="explain mt" id="explain"></p>
+        <a class="btn ghost sm" id="ask">◉ Ask Q-Agent to explain this state</a>
+      </div>
+    </div>
+  </div>
+  <section class="sec" style="margin-top:40px">
+    <div class="card pad"><h3>Measurement histogram</h3><p class="muted" style="font-size:14px">Prepare the same state 1000 times and measure each copy. Quantum results are random, but the odds are exact.</p>
+      <div class="hist mt"><div id="h0" style="--c:#12121a;height:0"><span></span></div><div id="h1" style="--c:#7b3fe4;height:0"><span></span></div></div>
+      <div class="hist-l"><span>|0⟩</span><span>|1⟩</span></div></div>
+  </section>
+  <section class="sec" style="margin-top:40px">
+    <div class="sec-head"><div class="kicker">Try these</div><h2>Classic experiments</h2></div>
+    <div class="grid g3" id="recipes"></div>
+  </section>
+</main>
+<script type="module" src="js/lab.js"></script>
+</body>
+</html>

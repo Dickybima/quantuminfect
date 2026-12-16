@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measure wallet · QUANTUM INFECT</title>
+<meta name="description" content="Collapse any Robinhood Chain wallet to |0⟩ or |1⟩ and trace its entanglement chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="page-head sec-head"><div class="kicker">Measurement</div><h1 class="page-title" data-glitch>Measure a wallet</h1>
+    <p class="muted mt">Until you look, a wallet sits in superposition. Paste any Robinhood Chain address to collapse it to |0⟩ or |1⟩ and trace who it is entangled with.</p></div>
+  <form class="check-form" id="form" autocomplete="off">
+    <input class="field" id="addr" placeholder="0x… wallet address" spellcheck="false">
+    <button class="btn lg violet" type="submit">⌕ Measure</button>
+    <button class="btn lg ghost" type="button" id="mine">Use my wallet</button>
+  </form>
+  <div class="err" id="err"></div>
+  <div id="out" class="mt"></div>
+</main>
+<script type="module" src="js/measure.js"></script>
+</body>
+</html>

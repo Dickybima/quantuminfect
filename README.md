@@ -1,29 +1,36 @@
 # Quantum Infect ($QNFT)
 
-Situs meme-virus bertema kuantum di **Robinhood Chain** (chain ID 4663, gas ETH).
-Situs statis biasa (HTML/CSS/JS, tanpa build step). Bisa di-deploy ke Vercel, Netlify, atau GitHub Pages.
+The quantum layer of **Robinhood Chain** (chain ID 4663, gas ETH). Every wallet is a qubit, every transfer is entanglement, and an AI agent (**Q-AGENT**) watches the lattice.
+Situs statis (HTML/CSS/JS) + satu fungsi serverless opsional untuk agent. Deploy paling mudah ke **Vercel**.
 
 ## Halaman
 | File | Isi |
 |---|---|
-| `index.html` | Hero + animasi infeksi, statistik live, cara penyebaran, 4 strain (terbuka di milestone market cap), log infeksi, tokenomics, cara beli, ajakan "cure" |
-| `check.html` | "Am I infected?": cek saldo $QNFT sebuah wallet + rantai infeksi (siapa yang mengirim ke siapa) |
-| `cure.html` | Intro tahan-untuk-menyuntik, lalu dua pilihan: **Burn** (transfer token ke 0x…dEaD) atau **Vaksin** (post kode di X, healing 12 jam), diakhiri sertifikat imunitas |
-| `map.html` | Petri dish: peta piksel koloni wallet, tooltip, filter per strain, top spreaders |
+| `index.html` | Hero qubit, statistik live, 4 prinsip kuantum, Q-Agent, 4 era roadmap (terbuka di milestone mcap), log pengukuran, Quantum Lab, tokenomics, cara beli |
+| `agent.html` | **Q-AGENT**: chat AI dengan tool on-chain (`lattice_stats`, `measure_wallet`, `chain_head`, add network). Juga tersedia sebagai tombol mengambang di semua halaman |
+| `lab.html` | Simulator 1 qubit sungguhan: gate H, X, Y, Z, S, T, Bloch sphere, measure, histogram 1000 shots, eksperimen siap jalan |
+| `measure.html` | Ukur wallet: \|0⟩ / \|1⟩, saldo $QNFT & ETH, rantai entanglement |
+| `map.html` | Lattice map: koloni qubit, tooltip, filter, top entanglers |
+
+`check.html` dan `cure.html` hanya redirect ke `measure.html` / `lab.html`. File `js/check.js` dan `js/cure.js` sudah tidak dipakai dan boleh dihapus.
+
+## Q-AGENT: cara kerja
+Setiap pesan: agent menjalankan tool on-chain dulu (deteksi alamat 0x / kata kunci stats / block), lalu mencoba backend secara berurutan:
+1. **`/api/agent`** (`api/agent.js`, serverless Vercel): pakai API key dari environment variable, aman di server.
+   Set salah satu di Vercel → Settings → Environment Variables:
+   - `GROQ_API_KEY` (opsional `GROQ_MODEL`)
+   - `OPENROUTER_API_KEY` (opsional `OPENROUTER_MODEL`)
+2. **Pollinations** (gratis, tanpa key, tapi dibatasi ±1 balasan / 45 detik per pengunjung).
+3. **Offline knowledge base** bawaan (EN + ID), jadi agent tidak pernah mati total.
+
+Jangan pernah menaruh API key di file JS frontend.
 
 ## Saat token launch
-Edit `js/config.js`:
-- `token`: alamat kontrak ERC-20 di Robinhood Chain. Selama kosong, situs berjalan dalam **mode DEMO** (data simulasi + badge "DEMO DATA").
-- `buyUrl`, `chartUrl`, `x`, `telegram`
-- `cureBurnAmount`, `healingHours`, dan daftar `strains` (nama, warna, milestone mcap)
-
-Data live: blok & transfer dari RPC Robinhood Chain (`eth_getLogs`), market cap dari DexScreener, jumlah holder dari Blockscout.
-
-Catatan: status vaksin/imunitas disimpan di browser (localStorage). Untuk verifikasi post X dan whitelist yang sungguhan dibutuhkan backend.
+Edit `js/config.js`: `token` (alamat kontrak), `buyUrl`, `chartUrl`, `x`, `telegram`, serta `eras`.
+Selama `token` kosong, situs berjalan dalam **mode DEMO** (data simulasi + badge "DEMO DATA").
 
 ## Jalankan lokal
-ES modules tidak jalan lewat `file://`, jadi gunakan server lokal:
-
 ```bash
 python3 -m http.server 8000
 ```
+(`/api/agent` hanya jalan di Vercel atau `vercel dev`; secara lokal agent otomatis fallback.)

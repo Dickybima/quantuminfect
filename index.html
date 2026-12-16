@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>It spreads through Robinhood Chain · QUANTUM INFECT</title>
-<meta name="description" content="Quantum Infect: a meme virus in superposition, spreading wallet to wallet across Robinhood Chain. Observe it and you're carrying it. Burn or vaccinate to get cured.">
+<title>The quantum layer of Robinhood Chain · QUANTUM INFECT</title>
+<meta name="description" content="Quantum Infect ($QNFT): every wallet is a qubit, every transfer is entanglement. A quantum lab, a live lattice and an AI research agent on Robinhood Chain.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,79 +14,88 @@
 <main>
   <section class="hero">
     <div>
-      <span class="live-chip"><i class="live-dot"></i>DECOHERENCE IN PROGRESS</span>
+      <span class="live-chip"><i class="live-dot"></i>QUBITS ONLINE · ROBINHOOD CHAIN</span>
       <h1 data-glitch>QUANTUM <span class="hl">INFECT</span></h1>
-      <p class="lead">A meme virus in superposition. It's in your wallet and not in your wallet, until you look at the chart. Buy $<span class="tk"></span> and you collapse into a carrier. Send it to anyone and they're entangled with you.</p>
+      <p class="lead">The quantum layer of Robinhood Chain. Every wallet is a qubit: hold $<span class="tk"></span> and it collapses to <b>|1⟩</b>. Every transfer entangles two wallets. An AI agent watches the whole lattice.</p>
       <div class="row mt2">
-        <a class="btn lg" href="check.html">⌕ Am I infected?</a>
-        <a class="btn ghost lg" href="cure.html">✚ Get cured</a>
+        <a class="btn lg violet" href="agent.html">◉ Ask Q-Agent</a>
+        <a class="btn ghost lg" href="lab.html">⚛ Open the Lab</a>
       </div>
-      <p class="muted mt" style="font-size:14px">Live on <b>Robinhood Chain</b> · chain ID 4663 · gas in ETH · <a class="link" href="#" id="hero-add">add network</a></p>
+      <p class="muted mt" style="font-size:14px">Chain ID 4663 · gas in ETH · <a class="link" href="#" id="hero-add">add network</a> · <a class="link" href="measure.html">measure your wallet</a></p>
     </div>
     <div class="hero-art">
       <canvas id="hero-cv" width="220" height="220"></canvas>
-      <img id="hero-logo" alt="Quantum Infect virus" title="Click to observe">
+      <img id="hero-logo" alt="Quantum core" title="Click to measure">
     </div>
   </section>
 
   <div class="stats-strip" data-reveal>
-    <div class="stat"><div class="k">Market cap</div><div class="v" id="s-mcap">—</div><div class="s">new strains unlock as it climbs</div></div>
-    <div class="stat"><div class="k">Infected</div><div class="v" id="s-inf">—</div><div class="s">wallets carrying it</div></div>
-    <div class="stat"><div class="k">Global R0</div><div class="v" id="s-r0">—</div><div class="s">wallets each carrier entangles</div></div>
-    <div class="stat"><div class="k">Immune</div><div class="v ok" id="s-cur">—</div><div class="s">burned and whitelisted</div></div>
+    <div class="stat"><div class="k">Market cap</div><div class="v" id="s-mcap">—</div><div class="s">new eras unlock as it climbs</div></div>
+    <div class="stat"><div class="k">Qubits</div><div class="v" id="s-qb">—</div><div class="s">wallets in state |1⟩</div></div>
+    <div class="stat"><div class="k">Entanglements</div><div class="v q" id="s-ent">—</div><div class="s">transfers linking qubits</div></div>
+    <div class="stat"><div class="k">Host block</div><div class="v ok" id="s-block">—</div><div class="s">live Robinhood Chain head</div></div>
   </div>
 
-  <section class="sec" id="how">
-    <div class="sec-head" data-reveal><div class="kicker">Transmission</div><h2>How it spreads</h2>
-      <p>Every holder is a carrier. The virus doesn't jump on its own. It moves when people move it: buys, sends, shares. Four routes, all on chain.</p></div>
-    <div class="grid g4" id="vectors"></div>
+  <section class="sec" id="principles">
+    <div class="sec-head" data-reveal><div class="kicker">Physics</div><h2>Four quantum principles</h2>
+      <p>The rules that run the smallest things in the universe, and the rules that run this lattice.</p></div>
+    <div class="grid g4" id="principle-grid"></div>
   </section>
 
-  <section class="sec" id="strains">
-    <div class="sec-head" data-reveal><div class="kicker">Variants</div><h2>Four strains</h2>
-      <p>The host carries three dormant variants. Each one breaks out at a market cap milestone and can never be put back in the box.</p></div>
-    <div class="grid g4" id="strain-grid"></div>
+  <section class="sec">
+    <div class="card cure-band" data-reveal style="background:color-mix(in srgb, var(--q-500) 7%, white)">
+      <img class="pixel" id="agent-img" width="96" height="96" alt="">
+      <div><div class="kicker">AI agent</div><h2>Meet Q-AGENT</h2>
+        <p class="mt" style="margin-bottom:0">A research agent that lives on the lattice. It explains quantum physics in plain words, reads live Robinhood Chain data and measures any wallet you paste. English or Bahasa Indonesia.</p>
+        <div class="opts"><span>⚙ lattice_stats()</span><span>⚙ measure_wallet()</span><span>⚙ chain_head()</span></div></div>
+      <a class="btn violet lg" href="agent.html">Talk to Q-Agent →</a>
+    </div>
+  </section>
+
+  <section class="sec" id="eras">
+    <div class="sec-head" data-reveal><div class="kicker">Roadmap</div><h2>Four quantum eras</h2>
+      <p>Like real quantum computing, the project scales in eras. Each one unlocks at a market cap milestone and ships new tools.</p></div>
+    <div class="grid g4" id="era-grid"></div>
     <div class="card next-mut" id="next" data-reveal></div>
   </section>
 
   <section class="sec">
-    <div class="sec-head" data-reveal><div class="kicker">Live</div><h2>The outbreak right now</h2></div>
+    <div class="sec-head" data-reveal><div class="kicker">Live</div><h2>Measurements right now</h2></div>
     <div class="grid live-grid">
-      <div class="card pad"><div class="row spread"><h3>Infection log</h3><a class="btn ghost sm" href="map.html">◎ Outbreak map</a></div><div class="feed mt" id="feed"></div></div>
+      <div class="card pad"><div class="row spread"><h3>Measurement log</h3><a class="btn ghost sm" href="map.html">◎ Lattice map</a></div><div class="feed mt" id="feed"></div></div>
       <div class="card pad mini-stats">
-        <div class="stat"><div class="k">Host block</div><div class="v" id="s-block">—</div><div class="s">latest Robinhood Chain block</div></div>
-        <div class="stat"><div class="k">Transmissions</div><div class="v q" id="s-tx">—</div><div class="s">transfers in the recent window</div></div>
-        <div class="stat"><div class="k">Strains loose</div><div class="v" id="s-str">—</div><div class="s">break out at mcap milestones</div></div>
+        <div class="stat"><div class="k">Avg. links</div><div class="v" id="s-links">—</div><div class="s">qubits each sender entangles</div></div>
+        <div class="stat"><div class="k">Decohered</div><div class="v bad" id="s-dec">—</div><div class="s">wallets that burned $<span class="tk"></span></div></div>
+        <div class="stat"><div class="k">Eras unlocked</div><div class="v" id="s-era">—</div><div class="s">break out at mcap milestones</div></div>
       </div>
     </div>
   </section>
 
+  <section class="sec">
+    <div class="sec-head" data-reveal><div class="kicker">Quantum Lab</div><h2>Run a qubit in your browser</h2>
+      <p>Apply real quantum gates to a single qubit, watch its state move on the Bloch sphere, then measure it a thousand times. No PhD required.</p></div>
+    <div class="card pad row spread" data-reveal>
+      <div class="row" style="gap:10px"><span class="tag">H</span><span class="tag">X</span><span class="tag">Y</span><span class="tag">Z</span><span class="tag">S</span><span class="tag">T</span><span class="tag solid">MEASURE</span></div>
+      <a class="btn cyan" href="lab.html">⚛ Open the Quantum Lab</a>
+    </div>
+  </section>
+
   <section class="sec" id="tokenomics">
-    <div class="sec-head" data-reveal><div class="kicker">Viral load</div><h2>Tokenomics</h2>
-      <p>One supply. No hidden bag in a parallel universe. Everything is observable on chain.</p></div>
+    <div class="sec-head" data-reveal><div class="kicker">Conservation law</div><h2>Tokenomics</h2>
+      <p>One fixed supply. Nothing hidden in a parallel universe. Everything is observable on chain.</p></div>
     <div class="card tok" data-reveal>
       <svg viewBox="0 0 42 42" id="donut"></svg>
       <div><div class="tlist" id="tlist"></div><div class="pills" id="pills"></div></div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-head" data-reveal><div class="kicker">Self-infection protocol</div><h2>Get infected in 4 steps</h2></div>
+  <section class="sec" id="join">
+    <div class="sec-head" data-reveal><div class="kicker">State preparation</div><h2>Become a qubit in 4 steps</h2></div>
     <div class="grid g4">
       <div class="card vec-card" data-reveal><div class="n">01</div><div class="vi">◈</div><h3>Get a wallet</h3><p>MetaMask, Rabby or any EVM wallet works.</p></div>
       <div class="card vec-card" data-reveal><div class="n">02</div><div class="vi">⛓</div><h3>Add Robinhood Chain</h3><p>Chain ID 4663, gas in ETH. One click from the footer.</p></div>
       <div class="card vec-card" data-reveal><div class="n">03</div><div class="vi">⇄</div><h3>Bridge ETH</h3><p>Move ETH from Ethereum or Arbitrum onto Robinhood Chain.</p></div>
-      <div class="card vec-card" data-reveal><div class="n">04</div><div class="vi">☣</div><h3>Swap for $<span class="tk"></span></h3><p>Paste the contract into a Robinhood Chain DEX. Welcome, carrier.</p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="card cure-band" data-reveal>
-      <img class="pixel" id="cure-img" width="96" height="96" alt="">
-      <div><h2>There is a cure</h2>
-        <div class="opts"><span>🔥 Burn <span id="burn-amt"></span> tokens: instant</span><span>💉 Post on X: <span id="heal-h"></span> hours</span></div>
-        <p class="muted mt" style="margin-bottom:0">Either way your wallet gets a certificate of immunity. The lab never counts it as a carrier again.</p></div>
-      <a class="btn cyan lg" href="cure.html">Start treatment →</a>
+      <div class="card vec-card" data-reveal><div class="n">04</div><div class="vi">⚛</div><h3>Swap for $<span class="tk"></span></h3><p>Paste the contract into a Robinhood Chain DEX. You are now |1⟩.</p></div>
     </div>
   </section>
 </main>

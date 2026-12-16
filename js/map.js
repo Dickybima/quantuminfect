@@ -1,11 +1,11 @@
-import { CONFIG, $, esc, fmt, mask, rng, fakeAddr, mountChrome, getState, strainOf } from './common.js';
+import { CONFIG, $, esc, fmt, mask, rng, fakeAddr, mountChrome, getState, eraOf } from './common.js';
 
-mountChrome('Outbreak map');
+mountChrome('Lattice');
 const N = 160, C = N / 2, RAD = 72, INK = '#12121a';
 const cv = $('#plate'), ctx = cv.getContext('2d');
 let cells = [], grid = new Map(), filter = 'all', shown = 0, hover = null;
 
-const FILTERS = [['all', 'All', INK], ['infected', 'Infected', '#7b3fe4'], ['immune', 'Immune', '#12b5c9'], ...CONFIG.strains.map((s) => [s.id, s.code, s.color])];
+const FILTERS = [['all', 'All', INK], ['infected', '|1⟩ qubits', '#7b3fe4'], ['immune', 'Decohered', '#9a9aa8'], ...CONFIG.eras.map((s) => [s.id, s.code, s.color])];
 $('#filters').innerHTML = FILTERS.map(([id, l, c]) => `<button data-f="${id}" class="${id === 'all' ? 'on' : ''}">${id === 'all' ? '' : `<i class="swatch" style="--c:${c}"></i>`}${esc(l)}</button>`).join('');
 $('#filters').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; $('#filters').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
 
@@ -19,14 +19,14 @@ function place(px, py, r) {
 function build(st) {
   cells = []; grid = new Map();
   const r = rng(7), add = (c) => { grid.set(c.x + ',' + c.y, c); cells.push(c); return c; };
-  const host = add({ x: C, y: C, addr: 'HOST', parent: null, kids: 0, strain: 'qv0', state: 'host' });
-  const live = CONFIG.strains.filter((s) => s.unlockMcap <= st.mcap);
+  const host = add({ x: C, y: C, addr: 'HOST', parent: null, kids: 0, strain: 'e1', state: 'host' });
+  const live = CONFIG.eras.filter((s) => s.unlockMcap <= st.mcap);
   if (st.edges?.length) {           // live: real transfer graph
     const byAddr = new Map([['0x0000000000000000000000000000000000000000', host]]);
     for (const [from, to] of st.edges) {
       if (byAddr.has(to)) continue;
       const p = byAddr.get(from) || host, pos = place(p.x, p.y, r); if (!pos) continue;
-      p.kids++; byAddr.set(to, add({ x: pos[0], y: pos[1], addr: to, parent: p, kids: 0, strain: 'qv0', state: 'infected' }));
+      p.kids++; byAddr.set(to, add({ x: pos[0], y: pos[1], addr: to, parent: p, kids: 0, strain: 'e1', state: 'infected' }));
     }
   } else {                          // demo: preferential-attachment colonies
     const total = Math.min(2600, st.infected);
@@ -41,15 +41,15 @@ function build(st) {
   // order cells by graph depth so the plate "grows"
   cells.forEach((c) => { let d = 0, p = c.parent; while (p) { d++; p = p.parent; } c.depth = d + Math.random(); });
   cells.sort((a, b) => a.depth - b.depth);
-  $('#plate-label').textContent = `PLATE 01 · ${fmt(cells.length - 1)} CELLS`;
+  $('#plate-label').textContent = `LATTICE · ${fmt(cells.length - 1)} QUBITS`;
   const top = cells.filter((c) => c.state !== 'host').sort((a, b) => b.kids - a.kids).slice(0, 10);
-  $('#colonies').innerHTML = top.map((c, i) => `<a class="c" href="check.html?address=${c.addr}"><span class="muted mono">${String(i + 1).padStart(2, '0')}</span><i class="swatch" style="--c:${strainOf(c.strain).color}"></i><span class="mono">${mask(c.addr)}</span><span>${fmt(c.kids)} entangled</span></a>`).join('');
+  $('#colonies').innerHTML = top.map((c, i) => `<a class="c" href="measure.html?address=${c.addr}"><span class="muted mono">${String(i + 1).padStart(2, '0')}</span><i class="swatch" style="--c:${eraOf(c.strain).color}"></i><span class="mono">${mask(c.addr)}</span><span>${fmt(c.kids)} links</span></a>`).join('');
 }
 
 function colorOf(c) {
   if (c.state === 'host') return INK;
-  if (c.state === 'immune') return '#12b5c9';
-  return strainOf(c.strain).color;
+  if (c.state === 'immune') return '#9a9aa8';
+  return eraOf(c.strain).color;
 }
 function visible(c) { return filter === 'all' || c.state === 'host' || (filter === 'infected' ? c.state === 'infected' : filter === 'immune' ? c.state === 'immune' : c.strain === filter); }
 
@@ -82,11 +82,11 @@ function pick(e) {
 cv.addEventListener('pointermove', (e) => {
   hover = pick(e); const tip = $('#tip');
   if (!hover) return tip.classList.add('hide');
-  const s = strainOf(hover.strain);
-  tip.innerHTML = hover.state === 'host' ? `<b>The host</b><br>$${esc(CONFIG.ticker)} pool · patient zero` : `<span class="mono">${mask(hover.addr)}</span><br><b style="color:${hover.state === 'immune' ? '#12b5c9' : s.color}">${hover.state === 'immune' ? 'IMMUNE' : s.code}</b> · ${fmt(hover.kids)} entangled<br><span style="opacity:.7">from ${hover.parent?.state === 'host' ? 'the pool' : mask(hover.parent?.addr)}</span>`;
+  const s = eraOf(hover.strain);
+  tip.innerHTML = hover.state === 'host' ? `<b>The core</b><br>$${esc(CONFIG.ticker)} liquidity pool` : `<span class="mono">${mask(hover.addr)}</span><br><b style="color:${hover.state === 'immune' ? '#9a9aa8' : s.color}">${hover.state === 'immune' ? 'DECOHERED' : '|1⟩ · ' + s.code}</b> · ${fmt(hover.kids)} links<br><span style="opacity:.7">from ${hover.parent?.state === 'host' ? 'the pool' : mask(hover.parent?.addr)}</span>`;
   tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; tip.classList.remove('hide');
 });
 cv.addEventListener('pointerleave', () => { hover = null; $('#tip').classList.add('hide'); });
-cv.addEventListener('click', (e) => { const c = pick(e); if (c && c.state !== 'host') location.href = `check.html?address=${c.addr}`; });
+cv.addEventListener('click', (e) => { const c = pick(e); if (c && c.state !== 'host') location.href = `measure.html?address=${c.addr}`; });
 
 getState(true).then((st) => { build(st); draw(); });
