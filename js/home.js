@@ -1,4 +1,4 @@
-import { CONFIG, DEMO, $, $$, esc, fmt, money, ago, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, getState, feedText, ensureChain, toast, copy } from './common.js';
+import { CONFIG, $, $$, esc, fmt, money, ago, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, getState, feedText, ensureChain, toast } from './common.js';
 
 mountChrome('Home');
 $$('.tk').forEach((e) => (e.textContent = CONFIG.ticker));
@@ -9,7 +9,7 @@ $('#hero-add').onclick = (e) => { e.preventDefault(); ensureChain().then(() => t
 const PRINCIPLES = [
   ['α|0⟩+β|1⟩', 'Superposition', 'A qubit holds a blend of 0 and 1 at the same time. Until you look, your wallet is both in and out.'],
   ['|Φ⁺⟩', 'Entanglement', 'Two qubits share one state. Measure one and you instantly know the other. Every transfer links two wallets for good.'],
-  ['⟿', 'Tunneling', 'Particles pass through walls they could never climb. New eras tunnel out at market cap milestones.'],
+  ['⟿', 'Tunneling', 'Particles pass through walls they could never climb. Quantum tunneling is why the Sun shines and how flash memory works.'],
   ['👁', 'Measurement', 'Observing a qubit collapses it to a single answer. Check a wallet and it collapses to |0⟩ or |1⟩.'],
 ];
 $('#principle-grid').innerHTML = PRINCIPLES.map(([i, h, p], k) => `<div class="card vec-card" data-reveal><div class="n">0${k + 1}</div><div class="vi" style="width:auto;min-width:48px;padding:0 10px;font:700 17px var(--mono)">${i}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
@@ -65,24 +65,6 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 logo.onclick = (e) => { burst(e.clientX, e.clientY, 40); glitch(logo); sfx('measure'); for (let i = 0; i < 8; i++) setTimeout(fire, i * 50); };
 
-/* ---------- eras ---------- */
-function eraCard(s, mcap) {
-  const locked = s.unlockMcap > mcap, idx = CONFIG.eras.indexOf(s) + 1;
-  const pct = Math.min(100, (mcap / Math.max(1, s.unlockMcap)) * 100);
-  return `<div class="card strain-card ${locked ? 'locked' : ''}" style="--c:${s.color}" data-reveal>
-    <div class="art"><span class="tag">${esc(s.role.toUpperCase())}</span><img src="${quantumArt(locked ? '#9a9aa8' : s.color, { mood: locked ? 'lock' : 'core' })}" alt=""></div>
-    <div class="body">
-      <div class="code">${esc(s.code)} · ${locked ? 'SEALED' : 'ONLINE'}</div>
-      <h3>${esc(s.name)}</h3>
-      <p>${esc(s.desc)}</p>
-      <div class="row" style="gap:6px">${s.unlocks.map((u) => `<span class="tag" style="font-size:11px">${esc(u)}</span>`).join('')}</div>
-      ${locked ? `<div class="unlock-bar"><div class="row spread"><span>🔒 Unlocks at <b>${money(s.unlockMcap)}</b></span><span>${pct.toFixed(0)}%</span></div><div class="bar" style="--c:${s.color}"><i style="width:${pct}%"></i></div></div>`
-        : idx === 1 && !DEMO ? `<div class="row"><button class="btn sm ghost" data-copy="${esc(CONFIG.token)}">⧉ CA</button>${CONFIG.buyUrl ? `<a class="btn sm violet" href="${esc(CONFIG.buyUrl)}" target="_blank" rel="noopener">Buy $${esc(CONFIG.ticker)}</a>` : ''}</div>` : ''}
-      <div class="foot-row"><span class="muted">${idx}/${CONFIG.eras.length}</span><span>${locked ? 'sealed' : 'live'}</span></div>
-    </div></div>`;
-}
-
-let first = true;
 async function load() {
   const st = await getState(true);
   countTo($('#s-mcap'), st.mcap, money);
@@ -91,18 +73,8 @@ async function load() {
   $('#s-block').textContent = '#' + fmt(st.lastBlock);
   countTo($('#s-links'), st.avgLinks, (n) => n.toFixed(2));
   countTo($('#s-dec'), st.decohered);
-  $('#s-era').textContent = `${CONFIG.eras.filter((s) => s.unlockMcap <= st.mcap).length}/${CONFIG.eras.length}`;
+  $('#s-last').textContent = st.feed[0] ? ago(st.feed[0].ts) : '—';
   $('#feed').innerHTML = st.feed.slice(0, 14).map((e) => `<div class="feed-row"><span class="t">${ago(e.ts).replace(' ago', '')}</span><span>${feedText(e)}</span></div>`).join('');
-  if (first) {
-    $('#era-grid').innerHTML = CONFIG.eras.map((s) => eraCard(s, st.mcap)).join('');
-    $$('[data-copy]').forEach((b) => (b.onclick = () => copy(b.dataset.copy, 'Contract copied')));
-    watchReveals(); first = false;
-  }
-  const n = CONFIG.eras.find((s) => s.unlockMcap > st.mcap);
-  $('#next').innerHTML = n ? `<span class="tag solid" style="--c:${n.color}">🔒 NEXT</span>
-    <div><div class="row spread" style="margin-bottom:8px"><b>${esc(n.code)} ${esc(n.name)} unlocks at ${money(n.unlockMcap)}</b><span class="muted">${money(n.unlockMcap - st.mcap)} to go</span></div>
-    <div class="bar" style="--c:${n.color}"><i style="width:${Math.min(100, (st.mcap / n.unlockMcap) * 100)}%"></i></div></div>
-    <a class="btn ghost sm" href="agent.html">Ask Q-Agent</a>` : `<span class="tag solid">ALL ONLINE</span><b>Quantum advantage reached.</b><a class="btn ghost sm" href="agent.html">Ask Q-Agent</a>`;
 }
 load().catch(console.error);
 setInterval(() => load().catch(() => {}), 10000);

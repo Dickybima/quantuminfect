@@ -6,7 +6,7 @@ Situs statis (HTML/CSS/JS) + satu fungsi serverless opsional untuk agent. Deploy
 ## Halaman
 | File | Isi |
 |---|---|
-| `index.html` | Hero qubit, statistik live, 4 prinsip kuantum, Q-Agent, 4 era roadmap (terbuka di milestone mcap), log pengukuran, Quantum Lab, tokenomics, cara beli |
+| `index.html` | Hero qubit, statistik live, 4 prinsip kuantum, Q-Agent, log pengukuran, Quantum Lab, tokenomics, cara bergabung |
 | `agent.html` | **Q-AGENT**: chat AI dengan tool on-chain (`lattice_stats`, `measure_wallet`, `chain_head`, add network). Juga tersedia sebagai tombol mengambang di semua halaman |
 | `lab.html` | Simulator 1 qubit sungguhan: gate H, X, Y, Z, S, T, Bloch sphere, measure, histogram 1000 shots, eksperimen siap jalan |
 | `measure.html` | Ukur wallet: \|0⟩ / \|1⟩, saldo $QNFT & ETH, rantai entanglement |
@@ -26,7 +26,7 @@ Setiap pesan: agent menjalankan tool on-chain dulu (deteksi alamat 0x / kata kun
 Jangan pernah menaruh API key di file JS frontend.
 
 ## Saat token launch
-Edit `js/config.js`: `token` (alamat kontrak), `buyUrl`, `chartUrl`, `x`, `telegram`, serta `eras`.
+Edit `js/config.js`: `token` (alamat kontrak), `chartUrl`, `x`, `telegram`. (`buyUrl` dan `eras` masih ada di config tapi tidak ditampilkan.)
 Selama `token` kosong, situs berjalan dalam **mode DEMO** (data simulasi + badge "DEMO DATA").
 
 ## Jalankan lokal

@@ -5,7 +5,7 @@ const N = 160, C = N / 2, RAD = 72, INK = '#12121a';
 const cv = $('#plate'), ctx = cv.getContext('2d');
 let cells = [], grid = new Map(), filter = 'all', shown = 0, hover = null;
 
-const FILTERS = [['all', 'All', INK], ['infected', '|1⟩ qubits', '#7b3fe4'], ['immune', 'Decohered', '#9a9aa8'], ...CONFIG.eras.map((s) => [s.id, s.code, s.color])];
+const FILTERS = [['all', 'All', INK], ['infected', '|1⟩ qubits', '#7b3fe4'], ['immune', 'Decohered', '#9a9aa8']];
 $('#filters').innerHTML = FILTERS.map(([id, l, c]) => `<button data-f="${id}" class="${id === 'all' ? 'on' : ''}">${id === 'all' ? '' : `<i class="swatch" style="--c:${c}"></i>`}${esc(l)}</button>`).join('');
 $('#filters').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; $('#filters').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
 
@@ -83,7 +83,7 @@ cv.addEventListener('pointermove', (e) => {
   hover = pick(e); const tip = $('#tip');
   if (!hover) return tip.classList.add('hide');
   const s = eraOf(hover.strain);
-  tip.innerHTML = hover.state === 'host' ? `<b>The core</b><br>$${esc(CONFIG.ticker)} liquidity pool` : `<span class="mono">${mask(hover.addr)}</span><br><b style="color:${hover.state === 'immune' ? '#9a9aa8' : s.color}">${hover.state === 'immune' ? 'DECOHERED' : '|1⟩ · ' + s.code}</b> · ${fmt(hover.kids)} links<br><span style="opacity:.7">from ${hover.parent?.state === 'host' ? 'the pool' : mask(hover.parent?.addr)}</span>`;
+  tip.innerHTML = hover.state === 'host' ? `<b>The core</b><br>$${esc(CONFIG.ticker)} liquidity pool` : `<span class="mono">${mask(hover.addr)}</span><br><b style="color:${hover.state === 'immune' ? '#9a9aa8' : s.color}">${hover.state === 'immune' ? 'DECOHERED' : '|1⟩ qubit'}</b> · ${fmt(hover.kids)} links<br><span style="opacity:.7">from ${hover.parent?.state === 'host' ? 'the pool' : mask(hover.parent?.addr)}</span>`;
   tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; tip.classList.remove('hide');
 });
 cv.addEventListener('pointerleave', () => { hover = null; $('#tip').classList.add('hide'); });

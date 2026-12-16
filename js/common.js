@@ -214,7 +214,6 @@ export function mountChrome(active, { bubble = true } = {}) {
     <div class="nav-actions">
       <button class="icon-btn" id="mute" title="Sound">${muted ? '🔇' : '🔊'}</button>
       <a class="btn cyan sm nav-cure" href="agent.html">◉ Ask Q-Agent</a>
-      <a class="btn sm nav-buy" href="${esc(CONFIG.buyUrl || 'index.html#join')}" ${CONFIG.buyUrl ? 'target="_blank" rel="noopener"' : ''}>Buy $${T}</a>
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
     </div></div></header>
   <div class="ticker" aria-label="Live measurements"><span class="ticker-label"><i class="live-dot"></i>LIVE</span><div class="ticker-win"><div class="ticker-track" id="ticker"><span class="muted">Reading the lattice…</span></div></div></div>`);
@@ -222,9 +221,9 @@ export function mountChrome(active, { bubble = true } = {}) {
   <footer class="foot"><div class="foot-in">
     <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum layer of Robinhood Chain.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
     <div class="foot-links">
-      <div><h4>Quantum</h4><a href="index.html#principles">Principles</a><a href="lab.html">Quantum Lab</a><a href="map.html">Lattice map</a><a href="index.html#eras">Eras</a></div>
+      <div><h4>Quantum</h4><a href="index.html#principles">Principles</a><a href="lab.html">Quantum Lab</a><a href="map.html">Lattice map</a></div>
       <div><h4>Tools</h4><a href="agent.html">Q-Agent</a><a href="measure.html">Measure wallet</a><a href="index.html#tokenomics">Tokenomics</a></div>
-      <div><h4>Coin</h4><a href="${esc(CONFIG.buyUrl || '#')}" target="_blank" rel="noopener">Buy $${T}</a><a href="${esc(CONFIG.chartUrl || '#')}" target="_blank" rel="noopener">Chart</a><a href="${esc(CONFIG.x || '#')}" target="_blank" rel="noopener">X / Twitter</a><a href="#" id="add-chain">Add Robinhood Chain</a></div>
+      <div><h4>Coin</h4><a href="${esc(CONFIG.chartUrl || '#')}" target="_blank" rel="noopener">Chart</a><a href="${esc(CONFIG.x || '#')}" target="_blank" rel="noopener">X / Twitter</a><a href="#" id="add-chain">Add Robinhood Chain</a></div>
     </div></div>
     <div class="foot-base"><span class="ca" id="foot-ca">⧉ <span class="mono">${DEMO ? 'contract address: coming soon' : esc(CONFIG.token)}</span></span>
       <span class="muted">$${T} is a meme coin with no intrinsic value. Not financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>

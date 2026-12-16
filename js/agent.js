@@ -3,18 +3,15 @@
 import { CONFIG, DEMO, fmt, money, mask, isAddr, balanceOf, ethBalance, getState, headBlock } from './common.js';
 
 const T = CONFIG.ticker;
-const eraNow = (mcap) => [...CONFIG.eras].reverse().find((e) => e.unlockMcap <= mcap) || CONFIG.eras[0];
-const nextEra = (mcap) => CONFIG.eras.find((e) => e.unlockMcap > mcap);
 
 /* ---------------- tools ---------------- */
 export const TOOLS = {
   async lattice_stats() {
     const st = await getState();
-    const e = eraNow(st.mcap), n = nextEra(st.mcap);
     return {
       label: 'lattice_stats()',
       summary: `mcap ${money(st.mcap)} · ${fmt(st.qubits)} qubits · block #${fmt(st.lastBlock)}`,
-      data: { market_cap_usd: Math.round(st.mcap), qubits_holders: st.qubits, entanglements_transfers: st.entanglements, avg_links_per_sender: +st.avgLinks.toFixed(2), decohered_burners: st.decohered, robinhood_chain_block: st.lastBlock, current_era: `${e.code} ${e.name}`, next_era: n ? `${n.code} ${n.name} at ${money(n.unlockMcap)}` : 'all eras unlocked', demo_data: st.demo },
+      data: { market_cap_usd: Math.round(st.mcap), qubits_holders: st.qubits, entanglements_transfers: st.entanglements, avg_links_per_sender: +st.avgLinks.toFixed(2), decohered_burners: st.decohered, robinhood_chain_block: st.lastBlock, demo_data: st.demo },
     };
   },
   async measure_wallet(addr) {
@@ -35,7 +32,7 @@ function pickTools(text) {
   const calls = [];
   const addrs = [...new Set(text.match(/0x[0-9a-fA-F]{40}/g) || [])].slice(0, 3);
   addrs.forEach((a) => calls.push(['measure_wallet', a]));
-  if (/\b(stat|stats|price|harga|mcap|market ?cap|holder|qubits?|era|phase|fase|roadmap|lattice|unlock)\b/i.test(text)) calls.push(['lattice_stats']);
+  if (/\b(stat|stats|price|harga|mcap|market ?cap|holder|qubits?|lattice)\b/i.test(text)) calls.push(['lattice_stats']);
   else if (/\b(block|blok|chain|robinhood|network|jaringan|rpc|gas)\b/i.test(text)) calls.push(['chain_head']);
   return calls;
 }
@@ -43,7 +40,7 @@ function pickTools(text) {
 /* ---------------- prompt ---------------- */
 function systemPrompt() {
   return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name} ($${T}), a quantum-themed community token on ${CONFIG.chain.name} (Ethereum L2 built on Arbitrum tech, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
-Lore: every wallet is a qubit. Holding $${T} = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence. Project eras unlock at market-cap milestones: ${CONFIG.eras.map((e) => `${e.code} ${e.name} (${e.unlockMcap ? money(e.unlockMcap) : 'launch'}): ${e.unlocks.join(', ')}`).join('; ')}.
+Lore: every wallet is a qubit. Holding $${T} = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
 Site pages: Quantum Lab (single-qubit circuit simulator with H, X, Y, Z, S, T gates and measurement), Lattice map, Measure wallet, Q-Agent.
 ${DEMO ? 'The token is NOT launched yet: the contract address is not published and the site shows demo data. Never invent a contract address.' : `Contract: ${CONFIG.token}.`}
 Style: friendly, sharp, a little playful, use quantum metaphors but keep explanations scientifically correct. Short answers (under 140 words) unless asked for depth. Use **bold** for key terms. Always reply in the same language the user writes in (e.g. Indonesian if they write Indonesian).
@@ -73,6 +70,7 @@ const KB = [
   [/qubit/i, { en: 'A **qubit** is the quantum version of a bit. Instead of only 0 or 1, its state is a point on the **Bloch sphere**: north pole |0⟩, south pole |1⟩, everything else a superposition. Try rotating one in the Quantum Lab.', id: '**Qubit** adalah versi kuantum dari bit. Bukan cuma 0 atau 1, keadaannya adalah titik di **Bloch sphere**: kutub utara |0⟩, kutub selatan |1⟩, sisanya superposisi. Coba putar satu qubit di Quantum Lab.' }],
   [/shor|rsa|break.*(crypto|bitcoin|ethereum)|post.?quantum/i, { en: '**Shor\'s algorithm** could factor large numbers and break RSA and elliptic-curve signatures (used by Bitcoin and Ethereum) on a big enough fault-tolerant quantum computer. Today\'s machines are far too small and noisy. That\'s why **post-quantum cryptography** (e.g. lattice-based schemes) is being standardized now.', id: '**Algoritma Shor** bisa memfaktorkan bilangan besar dan membobol RSA serta tanda tangan elliptic-curve (dipakai Bitcoin dan Ethereum) jika ada komputer kuantum fault-tolerant yang cukup besar. Mesin saat ini masih terlalu kecil dan noisy. Karena itu **post-quantum cryptography** (misalnya skema berbasis lattice) sedang distandarkan sekarang.' }],
   [/grover/i, { en: '**Grover\'s algorithm** searches an unsorted list of N items in about √N steps instead of N. For crypto it effectively halves the bit-security of hashes and symmetric keys.', id: '**Algoritma Grover** mencari di daftar tak terurut berisi N item dalam sekitar √N langkah, bukan N. Untuk kripto, efeknya memangkas setengah bit-security hash dan kunci simetris.' }],
+  [/\blab\b|simulat/i, { en: 'The **Quantum Lab** is a real single-qubit simulator. Apply **H, X, Y, Z, S, T** gates (true 2×2 unitaries), watch the state move on the **Bloch sphere**, measure it, or run **1000 shots** to see the odds. Try the ready-made experiments like *Interference* (H·H) or *Phase kick* (H·Z·H = X).', id: '**Quantum Lab** adalah simulator 1 qubit sungguhan. Terapkan gerbang **H, X, Y, Z, S, T** (matriks unitary 2×2 asli), lihat state bergerak di **Bloch sphere**, ukur, atau jalankan **1000 shots** untuk melihat peluangnya. Coba eksperimen siap pakai seperti *Interference* (H·H) atau *Phase kick* (H·Z·H = X).' }],
   [/gate|gerbang|hadamard|pauli/i, { en: 'Quantum **gates** rotate the qubit on the Bloch sphere. **X** flips |0⟩↔|1⟩, **Z** flips the phase, **H** (Hadamard) creates superposition, **S** and **T** add quarter and eighth turns of phase. All of them are in the Quantum Lab.', id: '**Gerbang kuantum** memutar qubit di Bloch sphere. **X** membalik |0⟩↔|1⟩, **Z** membalik fase, **H** (Hadamard) membuat superposisi, **S** dan **T** menambah seperempat dan seperdelapan putaran fase. Semuanya ada di Quantum Lab.' }],
   [/robinhood|chain|network|jaringan|4663/i, { en: `**${CONFIG.chain.name}** is an Ethereum Layer 2 built on Arbitrum tech. Chain ID **${CONFIG.chain.id}**, gas in **ETH**, explorer ${CONFIG.chain.explorer}. Use "Add Robinhood Chain" in the footer to add it to your wallet.`, id: `**${CONFIG.chain.name}** adalah Layer 2 Ethereum yang dibangun dengan teknologi Arbitrum. Chain ID **${CONFIG.chain.id}**, gas pakai **ETH**, explorer ${CONFIG.chain.explorer}. Pakai tombol "Add Robinhood Chain" di footer untuk menambahkannya ke wallet.` }],
   [/buy|beli|swap|how to get|cara/i, { en: `1. Get an EVM wallet (MetaMask, Rabby).\n2. Add Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH onto it.\n4. Swap ETH for $${T} on a Robinhood Chain DEX${DEMO ? ' once the contract is published (it isn\'t yet)' : ''}.\nNot financial advice.`, id: `1. Siapkan wallet EVM (MetaMask, Rabby).\n2. Tambahkan Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH ke sana.\n4. Swap ETH ke $${T} di DEX Robinhood Chain${DEMO ? ' setelah kontrak dirilis (belum dirilis)' : ''}.\nBukan saran finansial.` }],
@@ -87,7 +85,7 @@ function offline(text, results) {
   for (const r of results) {
     const d = r.data;
     if (d.address) parts.push(id ? `Wallet ${mask(d.address)} terukur di **${d.state}**: ${fmt(d.qnft_balance)} $${T}${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.` : `Wallet ${mask(d.address)} collapsed to **${d.state}**: ${fmt(d.qnft_balance)} $${T}${d.eth_balance != null ? `, ${d.eth_balance} ETH` : ''}.`);
-    else if (d.market_cap_usd != null) parts.push(id ? `Lattice saat ini: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubit, blok #${fmt(d.robinhood_chain_block)}. Era: **${d.current_era}**. Berikutnya: ${d.next_era}.` : `Lattice right now: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubits, block #${fmt(d.robinhood_chain_block)}. Era: **${d.current_era}**. Next: ${d.next_era}.`);
+    else if (d.market_cap_usd != null) parts.push(id ? `Lattice saat ini: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubit, blok #${fmt(d.robinhood_chain_block)}.` : `Lattice right now: mcap **${money(d.market_cap_usd)}**, **${fmt(d.qubits_holders)}** qubits, block #${fmt(d.robinhood_chain_block)}.`);
     else if (d.latest_block) parts.push(id ? `${d.chain} (ID ${d.chain_id}) ada di blok **#${fmt(d.latest_block)}**.` : `${d.chain} (ID ${d.chain_id}) is at block **#${fmt(d.latest_block)}**.`);
     if (d.demo_data) parts.push(id ? '_(data demo: token belum diluncurkan)_' : '_(demo data: token not launched yet)_');
   }
@@ -123,5 +121,5 @@ export const SUGGESTIONS = [
   'Show me lattice stats',
   'Can quantum computers break Ethereum?',
   'Apa itu entanglement?',
-  'How do I buy $' + T + '?',
+  'What can the Quantum Lab do?',
 ];
