@@ -4,6 +4,11 @@ mountChrome('Home');
 $$('.tk').forEach((e) => (e.textContent = CONFIG.ticker));
 $('#agent-img').src = quantumArt('#7b3fe4', { mood: 'agent' });
 $('#hero-add').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Robinhood Chain ready')).catch(() => toast('Request rejected', true)); };
+import('./wallet.js').then((w) => {
+  const b = $('#join-connect');
+  w.onAccount((a) => { b.textContent = a ? '✓ Wallet connected' : 'Connect Wallet'; b.className = a ? 'btn sm ghost' : 'btn sm violet'; });
+  b.onclick = () => (w.getAccount() ? toast('Wallet already connected') : w.openModal());
+});
 
 /* ---------- principles ---------- */
 const PRINCIPLES = [

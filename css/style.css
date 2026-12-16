@@ -384,3 +384,6 @@ img.glitching { animation: glitch-img .42s steps(2) both; }
 .w-item { display: block; width: 100%; text-align: left; padding: 10px 4px; border: 0; border-top: 1px solid var(--soft); background: none; cursor: pointer; font: 600 14px var(--sans); margin-top: 6px; }
 .w-item:hover { background: var(--paper); } .w-item.bad { color: var(--bad); }
 @media (max-width: 520px) { #wallet-btn { padding: 8px 10px; font-size: 13px; } }
+.step-card { display: flex; flex-direction: column; }
+.step-card p { flex: 1; margin-bottom: 18px; }
+.step-card .btn { align-self: flex-start; }
