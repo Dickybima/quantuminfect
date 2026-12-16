@@ -75,9 +75,9 @@ async function connectWalletConnect() {
   const pid = CONFIG.walletConnectProjectId;
   try {
     $('#wallet-status').textContent = 'Loading WalletConnect…';
-    const { EthereumProvider } = await import('https://esm.sh/@walletconnect/ethereum-provider@2');
+    const { EthereumProvider } = await import('https://esm.sh/@walletconnect/ethereum-provider@2.26.2');
     const provider = await EthereumProvider.init({
-      projectId: pid, chains: [CONFIG.chain.id], showQrModal: true, rpcMap: { [CONFIG.chain.id]: CONFIG.chain.rpc },
+      projectId: pid, optionalChains: [CONFIG.chain.id], showQrModal: true, rpcMap: { [CONFIG.chain.id]: CONFIG.chain.rpc },
       metadata: { name: CONFIG.name, description: 'Quantum lab on Robinhood Chain', url: location.origin, icons: [] },
     });
     closeModal();
