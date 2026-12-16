@@ -23,6 +23,10 @@ export const CONFIG = {
     explorer: 'https://robinhoodchain.blockscout.com',
   },
 
+  // Optional: WalletConnect project id (free at https://cloud.reown.com). Adds a
+  // "WalletConnect" option (QR code / mobile wallets) to the Connect Wallet picker.
+  walletConnectProjectId: '',
+
   // Q-AGENT: the AI agent. It tries each backend in order.
   //  1. `endpoint`: your own serverless function (api/agent.js, holds the API key server-side)
   //  2. Pollinations free API (no key, rate-limited per visitor)

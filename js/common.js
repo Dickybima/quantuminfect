@@ -186,17 +186,24 @@ export async function getState(force = false) {
 }
 
 /* =================== wallet =================== */
+// The wallet the visitor picked in the Connect Wallet modal (js/wallet.js). Falls back to window.ethereum.
+let activeProvider = null;
+export const setProvider = (p) => (activeProvider = p);
+export const getProvider = () => activeProvider || window.ethereum || null;
+
+/** Connect (opens the multi-wallet picker if nothing is connected yet) and switch to Robinhood Chain. */
 export async function connect() {
-  if (!window.ethereum) { toast('No EVM wallet found. Install MetaMask or Rabby.', true); throw new Error('no wallet'); }
-  const [a] = await ethereum.request({ method: 'eth_requestAccounts' });
+  const w = await import('./wallet.js');
+  const a = await w.requireAccount();
   await ensureChain(); return a;
 }
 export async function ensureChain() {
-  if (!window.ethereum) { toast('No EVM wallet found.', true); throw new Error('no wallet'); }
-  try { await ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CONFIG.chain.hex }] }); }
+  let p = getProvider();
+  if (!p) { const w = await import('./wallet.js'); await w.requireAccount(); p = getProvider(); }
+  try { await p.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CONFIG.chain.hex }] }); }
   catch (e) {
-    if (e.code === 4902 || e.code === -32603 || /unrecognized|not added/i.test(e.message || '')) {
-      await ethereum.request({ method: 'wallet_addEthereumChain', params: [{ chainId: CONFIG.chain.hex, chainName: CONFIG.chain.name, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [CONFIG.chain.rpc], blockExplorerUrls: [CONFIG.chain.explorer] }] });
+    if (e.code === 4902 || e.code === -32603 || /unrecognized|not added|unknown chain/i.test(e.message || '')) {
+      await p.request({ method: 'wallet_addEthereumChain', params: [{ chainId: CONFIG.chain.hex, chainName: CONFIG.chain.name, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [CONFIG.chain.rpc], blockExplorerUrls: [CONFIG.chain.explorer] }] });
     } else throw e;
   }
 }
@@ -212,7 +219,7 @@ export function mountChrome(active, { bubble = true } = {}) {
     <nav class="nav" id="nav">${NAV.map(([h, l]) => `<a href="${h}" class="${l === active ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <div class="nav-actions">
       <button class="icon-btn" id="mute" title="Sound">${muted ? '🔇' : '🔊'}</button>
-      <a class="btn cyan sm nav-cure" href="agent.html">◉ Ask Q-Agent</a>
+      <button class="btn violet sm" id="wallet-btn">◈ Connect Wallet</button>
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
     </div></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `
@@ -231,6 +238,7 @@ export function mountChrome(active, { bubble = true } = {}) {
   $('#add-chain').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Robinhood Chain ready')).catch(() => toast('Request rejected', true)); };
   $$('[data-glitch]').forEach((el) => el.addEventListener('mouseenter', () => glitch(el)));
   setInterval(() => { const g = $$('[data-glitch]'); g.length && glitch(g[(Math.random() * g.length) | 0]); }, 4200);
+  import('./wallet.js').then((m) => m.mountWalletButton());
   if (bubble) import('./agent-widget.js').then((m) => m.mountBubble());
 }
 

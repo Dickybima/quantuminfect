@@ -37,3 +37,10 @@ python3 -m http.server 8000
 
 ## Skor Token Scanner
 Skor mulai dari 100 dan dikurangi untuk setiap masalah (daftar lengkap & bobotnya di `js/scanner-core.js`, fungsi `score`). 80+ = LOW RISK, 50-79 = CAUTION, <50 = HIGH RISK, honeypot = HONEYPOT. Skor adalah estimasi otomatis, bukan jaminan.
+
+## Connect Wallet
+Tombol **Connect Wallet** di kanan atas (`js/wallet.js`):
+- Mendeteksi otomatis semua wallet yang terpasang lewat standar **EIP-6963** (MetaMask, Rabby, OKX, Coinbase, Phantom, Brave, dll.), ditandai "DETECTED".
+- Wallet populer lain tetap ditampilkan: di desktop dengan link **Install**, di HP dengan link **Open app** (membuka situs di dalam browser aplikasi wallet).
+- Setelah connect: otomatis meminta pindah / menambah Robinhood Chain, tombol menampilkan alamat (atau "Wrong network"), menu berisi saldo ETH, copy alamat, explorer, dan disconnect. Wallet terakhir tersambung lagi otomatis saat pindah halaman.
+- **WalletConnect** (QR / wallet mobile) opsional: isi `walletConnectProjectId` di `js/config.js` (gratis di cloud.reown.com).
