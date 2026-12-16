@@ -14,16 +14,14 @@ Situs statis (HTML/CSS/JS) + satu fungsi serverless opsional untuk agent. Deploy
 
 `check.html`, `measure.html` dan `cure.html` hanya redirect ke `scan.html` / `lab.html`. File `js/check.js`, `js/cure.js` dan `js/measure.js` sudah tidak dipakai dan boleh dihapus.
 
-## Q-AGENT: cara kerja
-Setiap pesan: agent menjalankan tool on-chain dulu. Alamat 0x yang punya kode kontrak → `scan_token`, alamat wallet biasa → `measure_wallet`, kata kunci stats / block → `lattice_stats` / `chain_head`, lalu mencoba backend secara berurutan:
-1. **`/api/agent`** (`api/agent.js`, serverless Vercel): pakai API key dari environment variable, aman di server.
-   Set salah satu di Vercel → Settings → Environment Variables:
-   - `GROQ_API_KEY` (opsional `GROQ_MODEL`)
-   - `OPENROUTER_API_KEY` (opsional `OPENROUTER_MODEL`)
-2. **Pollinations** (gratis, tanpa key, tapi dibatasi ±1 balasan / 45 detik per pengunjung).
-3. **Offline knowledge base** bawaan (EN + ID), jadi agent tidak pernah mati total.
+## Q-AGENT: cara kerja (online only)
+Setiap pesan: agent menjalankan tool on-chain dulu (alamat kontrak → `scan_token`, wallet → `measure_wallet`, kata kunci stats / block → `lattice_stats` / `chain_head`), lalu mengirim pertanyaan + hasil tool ke **`/api/agent`** (`api/agent.js`, serverless Vercel). Semua jawaban berasal dari AI; tidak ada jawaban offline/bawaan.
 
-Jangan pernah menaruh API key di file JS frontend.
+**Wajib:** isi salah satu environment variable di Vercel → Project → Settings → Environment Variables, lalu **Redeploy**:
+- `GROQ_API_KEY` (gratis di console.groq.com; opsional `GROQ_MODEL`, default `llama-3.3-70b-versatile`)
+- atau `OPENROUTER_API_KEY` (opsional `OPENROUTER_MODEL`)
+
+Tanpa key, agent menampilkan "Q-AGENT is offline right now". Jangan pernah menaruh API key di file JS frontend.
 
 ## Saat token launch
 Edit `js/config.js`: `token` (alamat kontrak), `chartUrl`, `x`, `telegram`. (`buyUrl` dan `eras` masih ada di config tapi tidak ditampilkan.)

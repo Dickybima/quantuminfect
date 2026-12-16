@@ -59,9 +59,9 @@ export function createChat(root, { compact = false } = {}) {
         log.scrollTop = log.scrollHeight;
       });
       thinking.remove();
-      history.push({ role: 'assistant', content: res.text, via: res.via }); save(history);
-      bubble('assistant', md(res.text) + `<span class="via-tag">via ${esc(res.via)}</span>`); sfx('msg');
-      $('.via', root).textContent = res.via === 'offline' ? 'offline mode · knowledge base' : 'online · quantum research agent';
+      if (res.via !== 'unavailable') { history.push({ role: 'assistant', content: res.text, via: res.via }); save(history); } else { history.pop(); save(history); }
+      bubble('assistant', md(res.text) + (res.via === 'unavailable' ? '' : `<span class="via-tag">via ${esc(res.via)}</span>`)); sfx('msg');
+      $('.via', root).textContent = res.via === 'unavailable' ? 'offline · AI server unreachable' : `online · ${res.via}`;
     } catch (e) { thinking.remove(); bubble('assistant', 'Decoherence error. Try again.'); console.error(e); }
     if (!toolBox.children.length) toolBox.remove();
     busy = false; input.focus({ preventScroll: true });

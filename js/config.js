@@ -27,15 +27,12 @@ export const CONFIG = {
   // "WalletConnect" option (QR code / mobile wallets) to the Connect Wallet picker.
   walletConnectProjectId: '',
 
-  // Q-AGENT: the AI agent. It tries each backend in order.
-  //  1. `endpoint`: your own serverless function (api/agent.js, holds the API key server-side)
-  //  2. Pollinations free API (no key, rate-limited per visitor)
-  //  3. built-in offline knowledge base
+  // Q-AGENT: online AI agent. Every answer comes from `endpoint`, the serverless
+  // function api/agent.js, which keeps the LLM API key on the server
+  // (set GROQ_API_KEY or OPENROUTER_API_KEY in Vercel → Settings → Environment Variables).
   agent: {
     name: 'Q-AGENT',
     endpoint: '/api/agent',
-    pollinations: 'https://text.pollinations.ai/openai',
-    pollinationsModel: 'openai-fast',
   },
 
   // Quantum eras: each one unlocks at a market-cap milestone.
