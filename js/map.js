@@ -35,7 +35,7 @@ function build(st) {
   const top = cells.filter((c) => c.state !== 'host').sort((a, b) => b.kids - a.kids).slice(0, 10);
   $('#empty').classList.toggle('hide', cells.length > 1);
   $('#colonies').innerHTML = cells.length > 1 ? '' : '<p class="muted" style="font-size:14px;padding:12px 0">No qubits yet. This list fills with real wallets once the token is live.</p>';
-  if (cells.length > 1) $('#colonies').innerHTML = top.map((c, i) => `<a class="c" href="measure.html?address=${c.addr}"><span class="muted mono">${String(i + 1).padStart(2, '0')}</span><i class="swatch" style="--c:${eraOf(c.strain).color}"></i><span class="mono">${mask(c.addr)}</span><span>${fmt(c.kids)} links</span></a>`).join('');
+  if (cells.length > 1) $('#colonies').innerHTML = top.map((c, i) => `<a class="c" href="${CONFIG.chain.explorer}/address/${c.addr}" target="_blank" rel="noopener"><span class="muted mono">${String(i + 1).padStart(2, '0')}</span><i class="swatch" style="--c:${eraOf(c.strain).color}"></i><span class="mono">${mask(c.addr)}</span><span>${fmt(c.kids)} links</span></a>`).join('');
 }
 
 function colorOf(c) {
@@ -79,6 +79,6 @@ cv.addEventListener('pointermove', (e) => {
   tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; tip.classList.remove('hide');
 });
 cv.addEventListener('pointerleave', () => { hover = null; $('#tip').classList.add('hide'); });
-cv.addEventListener('click', (e) => { const c = pick(e); if (c && c.state !== 'host') location.href = `measure.html?address=${c.addr}`; });
+cv.addEventListener('click', (e) => { const c = pick(e); if (c && c.state !== 'host') window.open(`${CONFIG.chain.explorer}/address/${c.addr}`, '_blank', 'noopener'); });
 
 getState(true).then((st) => { build(st); draw(); });

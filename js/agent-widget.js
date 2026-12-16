@@ -12,9 +12,16 @@ function md(s) {
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
     .replace(/(^|[\s(])_([^_]+)_(?=[\s).,!?]|$)/g, '$1<i>$2</i>')
     .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-  return h.split(/\n{2,}/).map((p) => /^(\d+\.|-) /m.test(p)
-    ? `<ul>${p.split('\n').map((l) => `<li>${l.replace(/^(\d+\.|-)\s*/, '')}</li>`).join('')}</ul>`
-    : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  // group consecutive "- " / "1. " lines into lists, everything else into paragraphs
+  return h.split(/\n{2,}/).map((p) => {
+    let out = '', list = [], text = [];
+    const flushT = () => { if (text.length) { out += `<p>${text.join('<br>')}</p>`; text = []; } };
+    const flushL = () => { if (list.length) { out += `<ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul>`; list = []; } };
+    for (const l of p.split('\n')) {
+      if (/^(\d+\.|-)\s+/.test(l)) { flushT(); list.push(l.replace(/^(\d+\.|-)\s+/, '')); } else { flushL(); text.push(l); }
+    }
+    flushT(); flushL(); return out;
+  }).join('');
 }
 
 export function createChat(root, { compact = false } = {}) {
@@ -25,12 +32,12 @@ export function createChat(root, { compact = false } = {}) {
       <button class="icon-btn chat-clear" title="New chat">⟲</button>${compact ? '<button class="icon-btn chat-close" title="Close">✕</button>' : ''}</div>
     <div class="chat-log"></div>
     <div class="chat-sugg"></div>
-    <form class="chat-form"><input class="field" placeholder="Ask about quantum, or paste a 0x wallet…" maxlength="1500" autocomplete="off"><button class="btn violet" type="submit">➤</button></form>`;
+    <form class="chat-form"><input class="field" placeholder="Ask about quantum, or paste a token 0x…" maxlength="1500" autocomplete="off"><button class="btn violet" type="submit">➤</button></form>`;
   const log = $('.chat-log', root), form = $('.chat-form', root), input = $('input', form), sugg = $('.chat-sugg', root);
   let history = load(), busy = false;
 
   const bubble = (role, html, cls = '') => { const d = document.createElement('div'); d.className = `msg ${role} ${cls}`; d.innerHTML = role === 'assistant' ? `<img class="pixel" src="${avatar}" alt=""><div class="body">${html}</div>` : `<div class="body">${html}</div>`; log.append(d); log.scrollTop = log.scrollHeight; return d; };
-  const greet = () => bubble('assistant', md(`Hey, I'm **${CONFIG.agent.name}**. Ask me anything about quantum physics, quantum computing or ${CONFIG.name}. Paste any 0x wallet and I'll measure it live on ${CONFIG.chain.name}.\n\nBisa juga pakai Bahasa Indonesia.`));
+  const greet = () => bubble('assistant', md(`Hey, I'm **${CONFIG.agent.name}**. Ask me anything about quantum physics, quantum computing or ${CONFIG.name}. Paste any token contract and I'll scan its risk live on ${CONFIG.chain.name}.\n\nBisa juga pakai Bahasa Indonesia.`));
   const render = () => { log.innerHTML = ''; greet(); history.forEach((m) => bubble(m.role, m.role === 'user' ? esc(m.content) : md(m.content) + (m.via ? `<span class="via-tag">via ${esc(m.via)}</span>` : ''))); renderSugg(); };
   const renderSugg = () => { sugg.innerHTML = history.length ? '' : SUGGESTIONS.map((s) => `<button type="button">${esc(s)}</button>`).join(''); };
   sugg.onclick = (e) => { const b = e.target.closest('button'); if (b) send(b.textContent); };

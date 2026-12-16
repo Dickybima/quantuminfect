@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Scanner · QUANTUM INFECT</title>
+<meta name="description" content="Scan any token on Robinhood Chain: risk score, honeypot and tax checks, owner powers, holder concentration, liquidity and market data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="page-head sec-head"><div class="kicker">Token Scanner</div><h1 class="page-title" data-glitch>Scan any token</h1>
+    <p class="muted mt">Paste a token contract on Robinhood Chain, or search by name. The scanner collapses it into one Quantum Risk Score, with every check explained.</p></div>
+  <form class="check-form" id="form" autocomplete="off">
+    <input class="field" id="q" placeholder="0x… token contract, or a name / symbol" spellcheck="false">
+    <button class="btn lg violet" type="submit">⌕ Scan</button>
+  </form>
+  <div class="err" id="err"></div>
+  <div class="recent" id="recent"></div>
+  <div id="out" class="mt"></div>
+  <p class="muted mt2" style="font-size:13px;max-width:760px">The score is an automated estimate from on-chain security data (GoPlus Security) and market data (DexScreener). A high score is not a guarantee: tokens that pass every check can still lose value or be abandoned. Always do your own research. Not financial advice.</p>
+</main>
+<script type="module" src="js/scan.js"></script>
+</body>
+</html>
