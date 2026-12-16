@@ -6,7 +6,7 @@ Situs statis (HTML/CSS/JS) + satu fungsi serverless opsional untuk agent. Deploy
 ## Halaman
 | File | Isi |
 |---|---|
-| `index.html` | Hero qubit, statistik live, 4 prinsip kuantum, Q-Agent, log pengukuran, Quantum Lab, tokenomics, cara bergabung |
+| `index.html` | Hero qubit, statistik live Robinhood Chain, 4 prinsip kuantum, Q-Agent, Quantum Lab, cara bergabung |
 | `agent.html` | **Q-AGENT**: chat AI dengan tool on-chain (`lattice_stats`, `measure_wallet`, `chain_head`, add network). Juga tersedia sebagai tombol mengambang di semua halaman |
 | `lab.html` | Simulator 1 qubit sungguhan: gate H, X, Y, Z, S, T, Bloch sphere, measure, histogram 1000 shots, eksperimen siap jalan |
 | `scan.html` | **Token Scanner**: tempel kontrak token (atau cari nama) di Robinhood Chain → Quantum Risk Score 0-100, cek honeypot/pajak/owner/mint/blacklist/proxy, konsentrasi holder, LP terkunci, data pasar. Sumber: GoPlus Security + DexScreener |

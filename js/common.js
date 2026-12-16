@@ -220,7 +220,7 @@ export function mountChrome(active, { bubble = true } = {}) {
     <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum layer of Robinhood Chain.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
     <div class="foot-links">
       <div><h4>Quantum</h4><a href="index.html#principles">Principles</a><a href="lab.html">Quantum Lab</a><a href="map.html">Lattice map</a></div>
-      <div><h4>Tools</h4><a href="agent.html">Q-Agent</a><a href="scan.html">Token Scanner</a><a href="index.html#tokenomics">Tokenomics</a></div>
+      <div><h4>Tools</h4><a href="agent.html">Q-Agent</a><a href="scan.html">Token Scanner</a></div>
       <div><h4>Coin</h4><a href="${esc(CONFIG.chartUrl || '#')}" target="_blank" rel="noopener">Chart</a><a href="${esc(CONFIG.x || '#')}" target="_blank" rel="noopener">X / Twitter</a><a href="#" id="add-chain">Add Robinhood Chain</a></div>
     </div></div>
     <div class="foot-base"><span class="ca" id="foot-ca">⧉ <span class="mono">${DEMO ? 'contract address: coming soon' : esc(CONFIG.token)}</span></span>

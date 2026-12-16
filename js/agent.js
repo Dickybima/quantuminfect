@@ -103,7 +103,6 @@ const KB = [
   [/robinhood|chain|network|jaringan|4663/i, { en: `**${CONFIG.chain.name}** is an Ethereum Layer 2 built on Arbitrum tech. Chain ID **${CONFIG.chain.id}**, gas in **ETH**, explorer ${CONFIG.chain.explorer}. Use "Add Robinhood Chain" in the footer to add it to your wallet.`, id: `**${CONFIG.chain.name}** adalah Layer 2 Ethereum yang dibangun dengan teknologi Arbitrum. Chain ID **${CONFIG.chain.id}**, gas pakai **ETH**, explorer ${CONFIG.chain.explorer}. Pakai tombol "Add Robinhood Chain" di footer untuk menambahkannya ke wallet.` }],
   [/buy|beli|swap|how to get|cara/i, { en: `1. Get an EVM wallet (MetaMask, Rabby).\n2. Add Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH onto it.\n4. Swap ETH for the token on a Robinhood Chain DEX${DEMO ? ' once the contract is published (it isn\'t yet)' : ''}.\nNot financial advice.`, id: `1. Siapkan wallet EVM (MetaMask, Rabby).\n2. Tambahkan Robinhood Chain (chain ID ${CONFIG.chain.id}).\n3. Bridge ETH ke sana.\n4. Swap ETH ke token di DEX Robinhood Chain${DEMO ? ' setelah kontrak dirilis (belum dirilis)' : ''}.\nBukan saran finansial.` }],
   [/contract|kontrak|\bca\b/i, { en: DEMO ? 'The contract address hasn\'t been published yet. Only trust the address shown on this site and the official X account.' : `Contract: \`${CONFIG.token}\``, id: DEMO ? 'Alamat kontrak belum dirilis. Hanya percayai alamat yang tampil di situs ini dan akun X resmi.' : `Kontrak: \`${CONFIG.token}\`` }],
-  [/tokenomic|supply|pajak|tax/i, { en: `Supply **${fmt(CONFIG.supply)} tokens**. 85% liquidity pool, 8% community quests, 5% CEX & marketing, 2% dev (locked). 0/0 tax, LP burned.`, id: `Supply **${fmt(CONFIG.supply)} tokens**. 85% liquidity pool, 8% quest komunitas, 5% CEX & marketing, 2% dev (dikunci). Pajak 0/0, LP dibakar.` }],
   [/who are you|siapa kamu|what can you|bisa apa|help|bantuan/i, { en: `I'm **${CONFIG.agent.name}**, the research agent of ${CONFIG.name}. I can explain quantum physics and computing, read live ${CONFIG.chain.name} data, measure any wallet (paste a 0x address), and walk you through the project.`, id: `Aku **${CONFIG.agent.name}**, agent riset ${CONFIG.name}. Aku bisa menjelaskan fisika dan komputasi kuantum, membaca data live ${CONFIG.chain.name}, mengukur wallet apa pun (tempel alamat 0x), dan memandu kamu soal proyek ini.` }],
 ];
 const isID = (s) => /\b(apa|gimana|bagaimana|kenapa|mengapa|itu|yang|aku|saya|kamu|cara|jelaskan|tolong|berapa|apakah|dong|ini)\b/i.test(s);
@@ -128,8 +127,8 @@ function offline(text, results) {
   const hit = KB.find(([re]) => re.test(text));
   if (hit) parts.push(hit[1][L]);
   if (!parts.length) parts.push(id
-    ? `Sinyalku lagi lemah (mode offline), jadi aku hanya bisa menjawab topik inti: **superposisi, entanglement, tunneling, dekoherensi, qubit, gerbang kuantum, Shor/Grover, Robinhood Chain, tokenomics**, atau tempel alamat token 0x untuk scan risikonya.`
-    : `My signal is weak (offline mode), so I can cover the core topics: **superposition, entanglement, tunneling, decoherence, qubits, gates, Shor/Grover, Robinhood Chain, tokenomics**, or paste a token 0x address to scan its risk.`);
+    ? `Sinyalku lagi lemah (mode offline), jadi aku hanya bisa menjawab topik inti: **superposisi, entanglement, tunneling, dekoherensi, qubit, gerbang kuantum, Shor/Grover, Robinhood Chain**, atau tempel alamat token 0x untuk scan risikonya.`
+    : `My signal is weak (offline mode), so I can cover the core topics: **superposition, entanglement, tunneling, decoherence, qubits, gates, Shor/Grover, Robinhood Chain**, or paste a token 0x address to scan its risk.`);
   return parts.join('\n\n');
 }
 
