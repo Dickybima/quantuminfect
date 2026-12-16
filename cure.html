@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cure · QUANTUM INFECT</title>
+<meta name="description" content="Cure your wallet of Quantum Infect: burn tokens for instant immunity or post your vaccine code on X.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="cure-intro" id="intro">
+  <div>
+    <div class="kicker" style="color:var(--cy)">QUANTUM LABS · DECOHERENCE ROOM</div>
+    <h1>Hold to inject the cure</h1>
+    <p class="muted">Press and hold anywhere. Let go to pause.</p>
+    <div class="syringe-wrap"><canvas id="syr" width="200" height="50"></canvas></div>
+    <div class="load"><div class="row spread"><span>VIRAL LOAD</span><span class="bad" id="load-pct">100%</span></div><div class="bar"><i id="load-bar" style="width:100%"></i></div></div>
+    <p class="muted mt" style="font:9px var(--px)">HOLD ANYWHERE · OR HOLD SPACE</p>
+  </div>
+  <span class="skip" id="skip">Skip</span>
+</div>
+
+<main>
+  <!-- step 1 -->
+  <section id="v-choose">
+    <div class="page-head sec-head"><div class="kicker">Step 1 of 2</div><h1 class="page-title" data-glitch>Choose your treatment</h1>
+      <p class="muted mt">Two ways out. Both are permanent: once cured, your wallet gets a certificate of immunity and the lab stops counting it as a carrier.</p></div>
+    <div class="grid g2">
+      <div class="card treat"><span class="tag solid" style="--c:var(--bad)">INSTANT</span><h3>🔥 Burn</h3>
+        <p>Burn <b><span class="amt"></span> $<span class="tk"></span></b> to the dead address. Cured the moment the burn lands on chain.</p>
+        <ul><li>Cured in seconds</li><li>One signature in your wallet</li><li>Supply goes down for everyone</li></ul>
+        <button class="btn violet lg" data-go="burn">Start burn</button></div>
+      <div class="card treat"><span class="tag solid" style="--c:var(--cy)"><span class="hh"></span> HOURS</span><h3>💉 Vaccinate</h3>
+        <p>Post your vaccine code on X and keep it up for <span class="hh"></span> hours. Costs nothing.</p>
+        <ul><li>One post on X</li><li><span class="hh"></span>h healing period</li><li>Free, no tokens needed</li></ul>
+        <button class="btn cyan lg" data-go="vax">Start vaccine</button></div>
+    </div>
+  </section>
+
+  <!-- burn -->
+  <section id="v-burn" class="hide">
+    <div class="page-head sec-head"><a class="link muted" style="display:block;width:max-content" href="#" data-back>← Choose again</a><div class="kicker mt">Step 2 of 2</div><h1 class="page-title">Burn treatment</h1>
+      <p class="muted mt">Instant. Burn <span class="amt"></span> $<span class="tk"></span> and you're immune.</p></div>
+    <div class="steps">
+      <div class="card step" id="b1"><div class="num">1</div><div><h3>Connect the infected wallet</h3><p class="muted">The wallet you want cured. We'll switch it to Robinhood Chain.</p><button class="btn" id="b-connect">Connect wallet</button><span class="mono mt" id="b-addr" style="display:block"></span></div></div>
+      <div class="card step" id="b2"><div class="num">2</div><div><h3>Burn the tokens</h3><p class="muted">One transaction: transfer <span class="amt"></span> $<span class="tk"></span> to <span class="mono">0x…dEaD</span>. Check the amount in your wallet, then approve.</p><button class="btn violet" id="b-burn" disabled>🔥 Burn <span class="amt"></span></button><div class="err" id="b-err"></div></div></div>
+      <div class="card step" id="b3"><div class="num">3</div><div><h3>Immune</h3><p class="muted">Your certificate is issued as soon as the transaction is sent.</p></div></div>
+    </div>
+  </section>
+
+  <!-- vaccine -->
+  <section id="v-vax" class="hide">
+    <div class="page-head sec-head"><a class="link muted" style="display:block;width:max-content" href="#" data-back>← Choose again</a><div class="kicker mt">Step 2 of 2</div><h1 class="page-title">Vaccine treatment</h1>
+      <p class="muted mt">Free. Post on X, then heal for <span class="hh"></span> hours.</p></div>
+    <div class="steps">
+      <div class="card step" id="v1"><div class="num">1</div><div><h3>Connect the infected wallet</h3><p class="muted">You'll sign a free message to prove it's yours. Nothing is sent.</p><button class="btn" id="v-connect">Connect & sign</button><span class="mono mt" id="v-addr" style="display:block"></span></div></div>
+      <div class="card step" id="v2"><div class="num">2</div><div><h3>Get your vaccine code</h3><p class="muted">A code tied to your wallet. Post it on X.</p><div class="vax hide" id="vax-code">VAX-000000</div><a class="btn cyan hide" id="vax-post" target="_blank" rel="noopener">Post on X</a></div></div>
+      <div class="card step" id="v3"><div class="num">3</div><div><h3>Submit your post</h3><p class="muted">Paste the post link. Healing starts now. Keep the post up until the timer ends.</p>
+        <div class="row"><input class="field" id="v-link" placeholder="https://x.com/you/status/…" style="flex:1;min-width:220px"><button class="btn violet" id="v-submit" disabled>Submit</button></div><div class="err" id="v-err"></div></div></div>
+    </div>
+  </section>
+
+  <!-- healing -->
+  <section id="v-heal" class="hide" style="text-align:center;padding-top:80px">
+    <span class="tag solid" style="--c:var(--warn)">HEALING</span>
+    <h1 class="page-title mt">The vaccine is working</h1>
+    <div class="timer" id="timer">12:00:00</div>
+    <p class="muted">Wallet <span class="mono" id="h-addr"></span>. Don't delete your post until the timer hits zero.</p>
+  </section>
+
+  <!-- certificate -->
+  <section id="v-cert" class="hide" style="padding-top:60px">
+    <div class="cert">
+      <img class="seal" id="seal" alt="">
+      <div class="kicker" style="justify-content:center;color:var(--cy)">QUANTUM LABS · DEPT. OF MEME DECOHERENCE</div>
+      <h2>Certificate of immunity</h2>
+      <p>This certifies that wallet</p>
+      <p class="mono" id="c-addr" style="word-break:break-all;font-weight:700"></p>
+      <p>has fully decohered and is permanently cured of <b>Quantum Infect</b>.</p>
+      <p class="muted" id="c-meta" style="font-size:13px"></p>
+      <div class="row mt" style="justify-content:center"><a class="btn cyan" id="c-share" target="_blank" rel="noopener">Share on X</a><a class="btn ghost" id="c-rec">View record</a></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/cure.js"></script>
+</body>
+</html>
