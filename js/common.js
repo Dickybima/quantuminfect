@@ -226,7 +226,7 @@ export function mountChrome(active, { bubble = true } = {}) {
     </div></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="foot"><div class="foot-in">
-    <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum layer of Robinhood Chain.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
+    <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum lab on Robinhood Chain.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
     <div class="foot-links">
       <div><h4>Quantum</h4><a href="index.html#principles">Principles</a><a href="lab.html">Quantum Lab</a><a href="map.html">Lattice map</a></div>
       <div><h4>Tools</h4><a href="agent.html">Q-Agent</a><a href="scan.html">Token Scanner</a></div>
