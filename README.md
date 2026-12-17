@@ -42,3 +42,7 @@ Tombol **Connect Wallet** di kanan atas (`js/wallet.js`):
 - Wallet populer lain tetap ditampilkan: di desktop dengan link **Install**, di HP dengan link **Open app** (membuka situs di dalam browser aplikasi wallet).
 - Setelah connect: otomatis meminta pindah / menambah Robinhood Chain, tombol menampilkan alamat (atau "Wrong network"), menu berisi saldo ETH, copy alamat, explorer, dan disconnect. Wallet terakhir tersambung lagi otomatis saat pindah halaman.
 - **WalletConnect** (QR / wallet mobile) opsional: isi `walletConnectProjectId` di `js/config.js` (gratis di cloud.reown.com).
+
+## Domain
+Domain utama: **https://www.quantuminfect.xyz** (dipakai di canonical, Open Graph dan Twitter card setiap halaman).
+Hubungkan di Vercel → Project → Settings → **Domains**: tambahkan `www.quantuminfect.xyz` dan `quantuminfect.xyz` (redirect ke www), lalu isi DNS di registrar persis seperti nilai yang ditampilkan Vercel.
