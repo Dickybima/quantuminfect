@@ -219,6 +219,7 @@ export function mountChrome(active, { bubble = true } = {}) {
     <a class="brand" href="index.html"><img class="pixel" src="${logo}" alt=""><span>${esc(CONFIG.name)}</span></a>
     <nav class="nav" id="nav">${NAV.map(([h, l]) => `<a href="${h}" class="${l === active ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <div class="nav-actions">
+      ${hasX ? `<a class="icon-btn x-btn" href="${esc(CONFIG.x)}" target="_blank" rel="noopener" title="Follow us on X" aria-label="Quantum Infect on X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>` : ''}
       <button class="icon-btn" id="mute" title="Sound">${muted ? '🔇' : '🔊'}</button>
       <button class="btn violet sm" id="wallet-btn">◈ Connect Wallet</button>
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>

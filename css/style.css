@@ -387,3 +387,5 @@ img.glitching { animation: glitch-img .42s steps(2) both; }
 .step-card { display: flex; flex-direction: column; }
 .step-card p { flex: 1; margin-bottom: 18px; }
 .step-card .btn { align-self: flex-start; }
+.x-btn { color: var(--ink); }
+.x-btn:hover { background: var(--ink); color: #fff; }

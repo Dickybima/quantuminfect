@@ -12,7 +12,7 @@ export const CONFIG = {
 
   buyUrl: '',           // DEX swap link
   chartUrl: '',         // DexScreener / chart link
-  x: '',               // project X profile, e.g. 'https://x.com/yourproject' (link shows in the footer once set)
+  x: 'https://x.com/quantuminfect', // project X profile (nav icon + footer link)
   telegram: '',
 
   chain: {
