@@ -58,6 +58,8 @@ async function pickTools(text) {
   const calls = [];
   const addrs = [...new Set(text.match(/0x[0-9a-fA-F]{40}/g) || [])].slice(0, 3);
   for (const a of addrs) calls.push([(await isContract(a)) ? 'scan_token' : 'measure_wallet', a]);
+  // questions about our own token → scan $INFECT
+  if (!addrs.length && isAddr(CONFIG.token) && /\b(infect|\$infect|price|harga|mcap|market ?cap|holders?|liquidity|likuiditas|chart|contract|kontrak|\bca\b|token)\b/i.test(text)) calls.push(['scan_token', CONFIG.token]);
   if (/\b(stat|stats|price|harga|mcap|market ?cap|holder|qubits?|lattice)\b/i.test(text)) calls.push(['lattice_stats']);
   else if (/\b(block|blok|chain|robinhood|network|jaringan|rpc|gas)\b/i.test(text)) calls.push(['chain_head']);
   return calls;
@@ -66,12 +68,12 @@ async function pickTools(text) {
 /* ---------------- prompt ---------------- */
 function systemPrompt() {
   return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name}, a quantum-themed community project on ${CONFIG.chain.name} (Ethereum L2 built on Arbitrum tech, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
-Lore: every wallet is a qubit. Holding the project token = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
+The project token is $INFECT (Quantum Infect), contract ${CONFIG.token} on ${CONFIG.chain.name}, supply ${fmt(CONFIG.supply)}. Lore: every wallet is a qubit. Holding $INFECT = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
 Site pages: Quantum Lab (single-qubit circuit simulator with H, X, Y, Z, S, T gates and measurement), Token Scanner (risk score 0-100 for any Robinhood Chain token, from GoPlus security data + DexScreener market data), Lattice map, Q-Agent.
 When a scan_token result is present: lead with the score and verdict, explain the critical issues and warnings in plain words, mention key market numbers, and say the score is an automated estimate, not a guarantee.
 ${DEMO ? 'The token is NOT launched yet: no contract address, market cap, holder or transfer data exists. Never invent a contract address or any token numbers.' : `Contract: ${CONFIG.token}.`}
 Style: friendly, sharp, a little playful, use quantum metaphors but keep explanations scientifically correct. Short answers (under 140 words) unless asked for depth. Use **bold** for key terms. Always reply in the same language the user writes in (e.g. Indonesian if they write Indonesian).
-Rules: never give financial advice or price predictions; remind that the project token has no intrinsic value when people ask about profit. Never mention or invent a token ticker or symbol; just say "the token". Only use numbers from TOOL RESULTS; if data is demo data, say so.`;
+Rules: never give financial advice or price predictions; remind that $INFECT is a community meme token with no intrinsic value when people ask about profit. Only use numbers from TOOL RESULTS; never invent prices, market caps or holder counts. Only ever give the official contract address above.`;
 }
 
 /* ---------------- backends ---------------- */
@@ -110,6 +112,7 @@ export async function ask(history, onTool = () => {}) {
 
 export const SUGGESTIONS = [
   'What is superposition?',
+  'How is $INFECT doing?',
   'Show me lattice stats',
   'Can quantum computers break Ethereum?',
   'Apa itu entanglement?',

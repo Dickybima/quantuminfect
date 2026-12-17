@@ -389,3 +389,22 @@ img.glitching { animation: glitch-img .42s steps(2) both; }
 .step-card .btn { align-self: flex-start; }
 .x-btn { color: var(--ink); }
 .x-btn:hover { background: var(--ink); color: #fff; }
+
+/* ===== $INFECT ===== */
+.ca-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: var(--b); background: #fff; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; font: 600 14px var(--sans); }
+.ca-chip b { font: 10px var(--px); color: var(--q-700); }
+.ca-chip .cp { font: 8px var(--px); color: var(--muted); }
+.ca-chip:hover { background: var(--q-50); transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.tok-live { padding: 24px; }
+.tl-head { display: grid; grid-template-columns: 72px 1fr auto; gap: 18px; align-items: center; }
+.tl-head img { width: 72px; height: 72px; border: var(--b); image-rendering: pixelated; background: #fff; }
+.tl-id h3 { font: 700 24px var(--sans); margin-bottom: 8px; }
+.tl-id .ca { max-width: 100%; } .tl-id .ca .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-score { text-align: right; } .tl-score .k { font: 8px var(--px); color: var(--muted); }
+.tl-score .big { font: 30px var(--px); margin: 6px 0; } .tl-score .big small { font-size: 11px; color: var(--muted); }
+.tl-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 22px; border: var(--b); }
+.tl-grid .stat { padding: 14px 16px; border-right: 1px solid var(--soft); } .tl-grid .stat:last-child { border: 0; }
+.tl-grid .stat .v { font-size: 22px; }
+.tl-links { margin-top: 18px; }
+@media (max-width: 900px) { .tl-grid { grid-template-columns: repeat(3, 1fr); } .tl-grid .stat:nth-child(3) { border-right: 0; } .tl-grid .stat:nth-child(-n+3) { border-bottom: 1px solid var(--soft); } }
+@media (max-width: 640px) { .tl-head { grid-template-columns: 56px minmax(0,1fr); } .tl-head img { width: 56px; height: 56px; } .tl-score { grid-column: 1 / -1; text-align: left; } .tl-grid { grid-template-columns: 1fr 1fr; } .tl-grid .stat { border-right: 1px solid var(--soft) !important; border-bottom: 1px solid var(--soft); } .tl-grid .stat:nth-child(2n) { border-right: 0 !important; } }

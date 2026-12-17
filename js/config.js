@@ -1,17 +1,17 @@
 // ============================================================
-//  QUANTUM INFECT — edit this file when the token launches.
-//  While `token` is empty the whole site runs in DEMO mode
-//  (simulated data + a "DEMO DATA" badge in the corner).
+//  QUANTUM INFECT — site configuration.
+//  $INFECT is live on Robinhood Chain: token stats, the lattice map and
+//  Q-Agent read real on-chain data from the contract below.
 // ============================================================
 export const CONFIG = {
   name: 'QUANTUM INFECT',
-  ticker: 'QNFT',
-  token: '',            // ERC-20 contract on Robinhood Chain, e.g. '0xabc…'
+  ticker: 'INFECT',
+  token: '0x6243caf0cd3c340146184f68d115b7083c1e7cf0', // $INFECT on Robinhood Chain
   decimals: 18,
   supply: 1_000_000_000,
 
   buyUrl: '',           // DEX swap link
-  chartUrl: '',         // DexScreener / chart link
+  chartUrl: 'https://dexscreener.com/robinhood/0x10306ec57a2a4752f60ff17d470ed0d96ddc592060235ba07c025a7be641df44', // DexScreener chart
   x: 'https://x.com/quantuminfect', // project X profile (nav icon + footer link)
   telegram: '',
 

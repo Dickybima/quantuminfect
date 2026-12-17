@@ -1,4 +1,5 @@
-import { CONFIG, $, $$, esc, fmt, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, chainStats, ensureChain, toast } from './common.js';
+import { CONFIG, $, $$, esc, fmt, mask, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, chainStats, ensureChain, toast, copy } from './common.js';
+import { scanToken, fmtUsd, fmtPrice } from './scanner-core.js';
 
 mountChrome('Home');
 $$('.tk').forEach((e) => (e.textContent = CONFIG.ticker));
@@ -71,3 +72,27 @@ async function load() {
 }
 load().catch((e) => console.warn('Robinhood Chain RPC unreachable', e));
 setInterval(() => load().catch(() => {}), 10000);
+
+/* ---------- $INFECT live card ---------- */
+const CA = CONFIG.token;
+$('#hero-ca-addr').textContent = mask(CA);
+$('#tl-ca-addr').textContent = CA;
+[$('#hero-ca'), $('#tl-ca')].forEach((b) => (b.onclick = () => { copy(CA, '$INFECT contract copied'); sfx('click'); }));
+$('#tl-img').src = quantumArt('#7b3fe4');
+$('#tl-chart').href = CONFIG.chartUrl || `https://dexscreener.com/robinhood/${CA}`;
+$('#tl-scan').href = `scan.html?token=${CA}`;
+$('#tl-exp').href = `${CONFIG.chain.explorer}/token/${CA}`;
+async function loadToken() {
+  const t = await scanToken(CA);
+  if (!t) return;
+  const m = t.market;
+  $('#tl-price').textContent = m ? fmtPrice(m.price) : '—';
+  $('#tl-mcap').textContent = m ? fmtUsd(m.mcap) : '—';
+  $('#tl-liq').textContent = m ? fmtUsd(m.totalLiquidity) : '—';
+  $('#tl-vol').textContent = m ? fmtUsd(m.volume24) : '—';
+  $('#tl-hold').textContent = t.holderCount == null ? 'indexing…' : fmt(t.holderCount);
+  $('#tl-sup').textContent = fmt(t.supply ?? CONFIG.supply);
+  $('#tl-score').innerHTML = `<div class="k">QUANTUM RISK SCORE</div><div class="big" style="color:${t.color}">${t.value}<small>/100</small></div><span class="tag solid" style="--c:${t.color}">${esc(t.verdict)}</span>`;
+}
+loadToken().catch((e) => console.warn('$INFECT data unavailable', e));
+setInterval(() => loadToken().catch(() => {}), 30000);
