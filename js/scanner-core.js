@@ -71,7 +71,7 @@ export function score(s, m) {
 
   // --- owner powers
   if (flag(s.is_open_source)) add('ok', 'Verified source code', 'The contract code is public and verified.');
-  else add('bad', 'Unverified contract', 'Source code is hidden, so nobody can check what it does.', 25);
+  else add('bad', 'Unverified contract', 'Source code is not verified on the explorer (or not indexed yet), so nobody can check what it does.', 25);
   if (flag(s.is_mintable)) add('warn', 'Mintable', 'New tokens can be created, diluting holders.', 15);
   if (flag(s.hidden_owner)) add('bad', 'Hidden owner', 'An owner keeps control even if ownership looks renounced.', 20);
   if (flag(s.can_take_back_ownership)) add('bad', 'Ownership can be reclaimed', 'Renounced ownership can be taken back.', 20);
@@ -98,7 +98,7 @@ export function score(s, m) {
   if (biggest > 0.15) add('warn', `Largest wallet ${pct(biggest)}`, 'One wallet could crash the price by selling.', 5);
   const creatorPct = Math.max(num(s.creator_percent) || 0, num(s.owner_percent) || 0);
   if (creatorPct > 0.05) add('warn', `Creator / owner hold ${pct(creatorPct)}`, 'The team still holds a large share.', 10);
-  const holderCount = num(s.holder_count);
+  const holderCount = num(s.holder_count) || null; // GoPlus says 0 until it has indexed the token
   if (holderCount != null && holderCount < 50) add('warn', `Only ${fmt(holderCount)} holders`, 'Very few holders: early or inactive.', 10);
 
   // --- liquidity
@@ -136,7 +136,7 @@ export async function scanToken(addr) {
   const [sec, mkt] = await Promise.all([security(addr), market(addr).catch(() => null)]);
   if (!sec || !Object.keys(sec).length) return null;
   const res = {
-    address: addr, name: sec.token_name || '?', symbol: sec.token_symbol || '?', supply: num(sec.total_supply), holderCount: num(sec.holder_count),
+    address: addr, name: sec.token_name || '?', symbol: sec.token_symbol || '?', supply: num(sec.total_supply), holderCount: num(sec.holder_count) || null,
     creator: sec.creator_address || null, owner: sec.owner_address || null, buyTax: num(sec.buy_tax), sellTax: num(sec.sell_tax),
     market: mkt, ...score(sec, mkt),
   };

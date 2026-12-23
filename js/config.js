@@ -1,18 +1,18 @@
 // ============================================================
 //  QUANTUM INFECT — site configuration.
 //  Network: Base (chain ID 8453).
-//  $INFECT on Base: set `token` (and `chartUrl`) below once the Base contract is
-//  published. While `token` is empty, every $INFECT section stays hidden.
+//  $INFECT is live on Base: token stats, the lattice map and Q-Agent read real
+//  on-chain data from the contract below.
 // ============================================================
 export const CONFIG = {
   name: 'QUANTUM INFECT',
   ticker: 'INFECT',
-  token: '',            // $INFECT contract on Base (coming soon)
+  token: '0x742EC5Df0FF640052E6Afe157afd69f6Eb4BcCcC', // $INFECT on Base
   decimals: 18,
   supply: 1_000_000_000,
 
   buyUrl: '',           // DEX swap link
-  chartUrl: '',         // DexScreener chart link for $INFECT on Base
+  chartUrl: 'https://dexscreener.com/base/0xdce73f9d66c7470a403ab95169dc231d187a7b6023521a8efc3696dc5c47e5ed', // DexScreener chart
   x: 'https://x.com/quantuminfect', // project X profile (nav icon + footer link)
   telegram: '',
 
@@ -20,7 +20,10 @@ export const CONFIG = {
     id: 8453,
     hex: '0x2105',
     name: 'Base',
-    rpc: 'https://mainnet.base.org',
+    rpc: 'https://mainnet.base.org',             // official RPC (added to wallets)
+    readRpcs: ['https://base-rpc.publicnode.com', 'https://mainnet.base.org'], // site reads, in order
+    logsRange: 50000,                              // max blocks per eth_getLogs (publicnode limit)
+    blockMs: 200,                                  // Base block time
     explorer: 'https://basescan.org',             // links for addresses, tokens, txs
     api: 'https://base.blockscout.com',            // Blockscout API (holder counts)
     dexscreener: 'base',                           // DexScreener chain id

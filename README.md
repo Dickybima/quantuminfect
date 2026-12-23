@@ -49,4 +49,5 @@ Hubungkan di Vercel → Project → Settings → **Domains**: tambahkan `www.qua
 
 ## Jaringan: Base
 Situs berjalan di **Base** (chain ID 8453, RPC `https://mainnet.base.org`, explorer BaseScan). Semua pengaturan jaringan ada di `CONFIG.chain` di `js/config.js`.
-**$INFECT di Base:** isi `token` (alamat kontrak) dan `chartUrl` di `js/config.js`. Selama `token` kosong, chip CA dan kartu $INFECT di beranda disembunyikan, Lattice tampil kosong, dan Q-Agent menyatakan kontrak Base belum dirilis.
+**$INFECT di Base:** `0x742EC5Df0FF640052E6Afe157afd69f6Eb4BcCcC` (diatur di `token` dan `chartUrl` di `js/config.js`).
+Data dibaca lewat `readRpcs` (publicnode dulu, lalu RPC resmi Base); RPC resmi `mainnet.base.org` menolak `eth_getLogs`, jadi Lattice membaca transfer lewat publicnode (maks 50.000 blok per permintaan).

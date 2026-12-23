@@ -111,9 +111,16 @@ export function watchReveals() {
 }
 
 /* =================== chain =================== */
+// Read-only JSON-RPC with fallback across CONFIG.chain.readRpcs (wallet writes go through the wallet).
 export async function rpc(method, params = []) {
-  const r = await fetch(CONFIG.chain.rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-  const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result;
+  let last;
+  for (const url of CONFIG.chain.readRpcs || [CONFIG.chain.rpc]) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+      const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result;
+    } catch (e) { last = e; }
+  }
+  throw last;
 }
 export const pad = (h) => h.replace(/^0x/, '').toLowerCase().padStart(64, '0');
 export const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
@@ -156,11 +163,19 @@ export async function chainStats() {
 
 async function liveState() {
   const head = await headBlock();
+  const ms = CONFIG.chain.blockMs || 2000, span = CONFIG.chain.logsRange || 5000;
+  // market data first: the pool's creation time bounds how far back we need to read transfers
+  let pair = null;
+  try {
+    const d = await (await fetch(`https://api.dexscreener.com/latest/dex/tokens/${CONFIG.token}`)).json();
+    pair = (d.pairs || []).filter((p) => p.chainId === CONFIG.chain.dexscreener).sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0] || null;
+  } catch {}
+  const back = pair?.pairCreatedAt ? Math.ceil((Date.now() - pair.pairCreatedAt) / ms) + 30000 : span * 6; // +30k blocks for the mint before the pool
   let logs = [];
-  for (let to = head, k = 0; k < 6 && logs.length < 400; k++, to -= 5000) {
-    try { logs = (await rpc('eth_getLogs', [{ address: CONFIG.token, topics: [TRANSFER], fromBlock: '0x' + Math.max(0, to - 4999).toString(16), toBlock: '0x' + to.toString(16) }])).concat(logs); } catch { break; }
+  for (let to = head, k = 0; k < 24 && head - to < back && logs.length < 1500; k++, to -= span) {
+    try { logs = (await rpc('eth_getLogs', [{ address: CONFIG.token, topics: [TRANSFER], fromBlock: '0x' + Math.max(0, to - span + 1).toString(16), toBlock: '0x' + to.toString(16) }])).concat(logs); } catch { break; }
   }
-  const tsOf = (bn) => Date.now() - (head - bn) * 250;
+  const tsOf = (bn) => Date.now() - (head - bn) * ms;
   const senders = new Set(), receivers = new Set(), burned = new Set(), feed = [], edges = [];
   for (const l of logs) {
     const from = '0x' + l.topics[1].slice(26), to = '0x' + l.topics[2].slice(26), amount = fromUnits(l.data), bn = parseInt(l.blockNumber, 16);
@@ -169,12 +184,7 @@ async function liveState() {
     receivers.add(to); edges.push([from, to]);
     feed.push({ type: from === ZERO ? 'measure' : 'entangle', wallet: to, from, ts: tsOf(bn), amount });
   }
-  let mcap = 0, qubits = receivers.size;
-  try {
-    const d = await (await fetch(`https://api.dexscreener.com/latest/dex/tokens/${CONFIG.token}`)).json();
-    const p = (d.pairs || []).sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
-    mcap = p?.marketCap || p?.fdv || 0;
-  } catch {}
+  let mcap = pair?.marketCap || pair?.fdv || 0, qubits = receivers.size;
   try { const t = await (await fetch(`${CONFIG.chain.api}/api/v2/tokens/${CONFIG.token}`)).json(); if (+t.holders_count) qubits = +t.holders_count; } catch {}
   return { launched: true, mcap, qubits, entanglements: logs.length, avgLinks: senders.size ? edges.length / senders.size : 0, decohered: burned.size, lastBlock: head, feed: feed.reverse().slice(0, 40), edges };
 }
