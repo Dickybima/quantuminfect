@@ -145,7 +145,7 @@ async function preLaunchState() {
   return { launched: false, mcap: null, qubits: null, entanglements: null, avgLinks: null, decohered: null, lastBlock: await headBlock(), feed: [], edges: [] };
 }
 
-// Real Robinhood Chain vitals: head block, average block time, txs in the head block, gas price.
+// Real Base vitals: head block, average block time, txs in the head block, gas price.
 export async function chainStats() {
   const [head, gas] = await Promise.all([rpc('eth_getBlockByNumber', ['latest', false]), rpc('eth_gasPrice').catch(() => null)]);
   const n = parseInt(head.number, 16), back = 200;
@@ -175,7 +175,7 @@ async function liveState() {
     const p = (d.pairs || []).sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
     mcap = p?.marketCap || p?.fdv || 0;
   } catch {}
-  try { const t = await (await fetch(`${CONFIG.chain.explorer}/api/v2/tokens/${CONFIG.token}`)).json(); if (+t.holders_count) qubits = +t.holders_count; } catch {}
+  try { const t = await (await fetch(`${CONFIG.chain.api}/api/v2/tokens/${CONFIG.token}`)).json(); if (+t.holders_count) qubits = +t.holders_count; } catch {}
   return { launched: true, mcap, qubits, entanglements: logs.length, avgLinks: senders.size ? edges.length / senders.size : 0, decohered: burned.size, lastBlock: head, feed: feed.reverse().slice(0, 40), edges };
 }
 
@@ -191,7 +191,7 @@ let activeProvider = null;
 export const setProvider = (p) => (activeProvider = p);
 export const getProvider = () => activeProvider || window.ethereum || null;
 
-/** Connect (opens the multi-wallet picker if nothing is connected yet) and switch to Robinhood Chain. */
+/** Connect (opens the multi-wallet picker if nothing is connected yet) and switch to Base. */
 export async function connect() {
   const w = await import('./wallet.js');
   const a = await w.requireAccount();
@@ -226,18 +226,18 @@ export function mountChrome(active, { bubble = true } = {}) {
     </div></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="foot"><div class="foot-in">
-    <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum lab on Robinhood Chain.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
+    <div class="foot-brand"><img class="pixel" src="${logo}" alt=""><div><b style="font:12px var(--px)">${esc(CONFIG.name)}</b><p class="muted">The quantum lab on Base.<br>Every wallet is a qubit. Every transfer is entanglement.</p></div></div>
     <div class="foot-links">
       <div><h4>Quantum</h4><a href="index.html#principles">Principles</a><a href="lab.html">Quantum Lab</a><a href="map.html">Lattice map</a></div>
       <div><h4>Tools</h4><a href="agent.html">Q-Agent</a><a href="scan.html">Token Scanner</a></div>
-      <div><h4>Network</h4><a href="#" id="add-chain">Add Robinhood Chain</a><a href="${esc(CONFIG.chain.explorer)}" target="_blank" rel="noopener">Block explorer</a>${hasX ? `<a href="${esc(CONFIG.x)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}${!DEMO && CONFIG.chartUrl ? `<a href="${esc(CONFIG.chartUrl)}" target="_blank" rel="noopener">Chart</a>` : ''}</div>
+      <div><h4>Network</h4><a href="#" id="add-chain">Add Base network</a><a href="${esc(CONFIG.chain.explorer)}" target="_blank" rel="noopener">Block explorer</a>${hasX ? `<a href="${esc(CONFIG.x)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}${!DEMO && CONFIG.chartUrl ? `<a href="${esc(CONFIG.chartUrl)}" target="_blank" rel="noopener">Chart</a>` : ''}</div>
     </div></div>
     <div class="foot-base">${DEMO ? '' : `<span class="ca" id="foot-ca">⧉ <span class="mono">${esc(CONFIG.token)}</span></span>`}
-      <span class="muted">${esc(CONFIG.name)} is an independent community project. Nothing here is financial advice. Not affiliated with Robinhood Markets, Inc.</span></div></footer>`);
+      <span class="muted">${esc(CONFIG.name)} is an independent community project. Nothing here is financial advice. Not affiliated with Base or Coinbase.</span></div></footer>`);
   $('#burger').onclick = () => $('#nav').classList.toggle('open');
   $('#mute').onclick = (e) => { muted = !muted; localStorage.qMute = muted ? '1' : '0'; e.currentTarget.textContent = muted ? '🔇' : '🔊'; sfx('click'); };
   if (!DEMO) $('#foot-ca').onclick = () => copy(CONFIG.token, 'Contract copied');
-  $('#add-chain').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Robinhood Chain ready')).catch(() => toast('Request rejected', true)); };
+  $('#add-chain').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Base network ready')).catch(() => toast('Request rejected', true)); };
   $$('[data-glitch]').forEach((el) => el.addEventListener('mouseenter', () => glitch(el)));
   setInterval(() => { const g = $$('[data-glitch]'); g.length && glitch(g[(Math.random() * g.length) | 0]); }, 4200);
   import('./wallet.js').then((m) => m.mountWalletButton());

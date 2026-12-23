@@ -47,7 +47,7 @@ export function createChat(root, { compact = false } = {}) {
     text = text.trim(); if (!text || busy) return;
     busy = true; input.value = ''; sugg.innerHTML = '';
     history.push({ role: 'user', content: text }); save(history); bubble('user', esc(text)); sfx('click');
-    if (/add (robinhood )?(chain|network)|tambah(kan)? (jaringan|network|chain)/i.test(text)) ensureChain().then(() => toast('Robinhood Chain ready')).catch(() => {});
+    if (/add (base )?(chain|network)|tambah(kan)? (jaringan|network|chain)/i.test(text)) ensureChain().then(() => toast('Base network ready')).catch(() => {});
     const toolBox = document.createElement('div'); toolBox.className = 'tools'; log.append(toolBox);
     const thinking = bubble('assistant', '<span class="dots"><i></i><i></i><i></i></span>', 'thinking');
     const tools = new Map();

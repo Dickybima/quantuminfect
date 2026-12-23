@@ -1,4 +1,4 @@
-// Multi-wallet connect for Robinhood Chain.
+// Multi-wallet connect for Base.
 //  - EIP-6963: every injected wallet the visitor has installed announces itself (MetaMask, Rabby, OKX, …)
 //  - Popular wallets that aren't installed: install link on desktop, "open in wallet app" deep link on mobile
 //  - Optional WalletConnect (QR / mobile) when CONFIG.walletConnectProjectId is set
@@ -63,7 +63,7 @@ async function connectWith(w) {
     attach(w); localStorage[SAVE] = w.rdns;
     setAccount(a); closeModal(); sfx('one');
     toast(`${w.name} connected`);
-    try { await ensureChain(); } catch { toast('Switch to Robinhood Chain in your wallet', true); }
+    try { await ensureChain(); } catch { toast('Switch to Base in your wallet', true); }
     renderButton();
   } catch (e) {
     $('#wallet-status').textContent = e?.code === 4001 ? 'Request rejected in the wallet.' : (e?.message || 'Connection failed.').slice(0, 120);
@@ -78,7 +78,7 @@ async function connectWalletConnect() {
     const { EthereumProvider } = await import('https://esm.sh/@walletconnect/ethereum-provider@2.26.2');
     const provider = await EthereumProvider.init({
       projectId: pid, optionalChains: [CONFIG.chain.id], showQrModal: true, rpcMap: { [CONFIG.chain.id]: CONFIG.chain.rpc },
-      metadata: { name: CONFIG.name, description: 'Quantum lab on Robinhood Chain', url: location.origin, icons: [] },
+      metadata: { name: CONFIG.name, description: 'Quantum lab on Base', url: location.origin, icons: [] },
     });
     closeModal();
     await provider.connect();
@@ -121,7 +121,7 @@ function ensureModal() {
   <div class="w-backdrop hide" id="wallet-modal">
     <div class="card w-modal" role="dialog" aria-modal="true" aria-label="Connect a wallet">
       <div class="row spread"><h3>Connect a wallet</h3><button class="icon-btn" id="w-close" aria-label="Close">✕</button></div>
-      <p class="muted" style="font-size:14px;margin:6px 0 0">Robinhood Chain · chain ID ${CONFIG.chain.id}. The site only reads your address and asks to switch network. It never moves funds by itself.</p>
+      <p class="muted" style="font-size:14px;margin:6px 0 0">Base · chain ID ${CONFIG.chain.id}. The site only reads your address and asks to switch network. It never moves funds by itself.</p>
       <div class="w-sec">Installed</div><div class="w-list" id="w-installed"></div>
       <button class="w-opt hide" id="w-wc"><span class="w-ico" style="background:#3b99fc">W</span><b>WalletConnect</b><span class="tag">QR · MOBILE</span></button>
       <div class="w-sec">${isMobile ? 'Open in a wallet app' : 'More wallets'}</div><div class="w-list" id="w-others"></div>
@@ -155,8 +155,8 @@ async function openMenu() {
   document.body.insertAdjacentHTML('beforeend', `<div class="card w-menu" id="wallet-menu">
     <div class="muted" style="font-size:12px">${esc(current?.name || 'Wallet')}</div>
     <div class="mono" style="font-weight:700;margin:4px 0 2px">${mask(account)}</div>
-    <div class="muted" style="font-size:13px">${eth == null ? '—' : eth} ETH on Robinhood Chain</div>
-    ${wrong ? '<button class="btn violet sm block mt" data-act="switch">Switch to Robinhood Chain</button>' : ''}
+    <div class="muted" style="font-size:13px">${eth == null ? '—' : eth} ETH on Base</div>
+    ${wrong ? '<button class="btn violet sm block mt" data-act="switch">Switch to Base</button>' : ''}
     <button class="w-item" data-act="copy">⧉ Copy address</button>
     <a class="w-item" target="_blank" rel="noopener" href="${CONFIG.chain.explorer}/address/${account}">↗ View on explorer</a>
     <button class="w-item bad" data-act="out">⏻ Disconnect</button></div>`);

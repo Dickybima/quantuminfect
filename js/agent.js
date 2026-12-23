@@ -12,12 +12,12 @@ export const TOOLS = {
     if (!st.launched) return {
       label: 'lattice_stats()',
       summary: `token not launched · block #${st.lastBlock == null ? '—' : fmt(st.lastBlock)}`,
-      data: { token_launched: false, note: 'No token stats exist yet (no market cap, holders or transfers). Do not invent any.', robinhood_chain_block: st.lastBlock },
+      data: { token_launched: false, note: 'No token stats exist yet (no market cap, holders or transfers). Do not invent any.', base_block: st.lastBlock },
     };
     return {
       label: 'lattice_stats()',
       summary: `mcap ${money(st.mcap)} · ${fmt(st.qubits)} qubits · block #${fmt(st.lastBlock)}`,
-      data: { token_launched: true, market_cap_usd: Math.round(st.mcap), qubits_holders: st.qubits, entanglements_transfers: st.entanglements, avg_links_per_sender: +st.avgLinks.toFixed(2), decohered_burners: st.decohered, robinhood_chain_block: st.lastBlock },
+      data: { token_launched: true, market_cap_usd: Math.round(st.mcap), qubits_holders: st.qubits, entanglements_transfers: st.entanglements, avg_links_per_sender: +st.avgLinks.toFixed(2), decohered_burners: st.decohered, base_block: st.lastBlock },
     };
   },
   async measure_wallet(addr) {
@@ -30,7 +30,7 @@ export const TOOLS = {
   },
   async scan_token(addr) {
     const t = await scanToken(addr);
-    if (!t) return { label: `scan_token(${mask(addr)})`, summary: 'no token data', data: { address: addr, scanned: false, note: 'GoPlus has no token data for this contract on Robinhood Chain (not a token, or not indexed yet).' } };
+    if (!t) return { label: `scan_token(${mask(addr)})`, summary: 'no token data', data: { address: addr, scanned: false, note: 'GoPlus has no token data for this contract on Base (not a token, or not indexed yet).' } };
     const m = t.market;
     return {
       label: `scan_token(${mask(addr)})`,
@@ -61,15 +61,15 @@ async function pickTools(text) {
   // questions about our own token → scan $INFECT
   if (!addrs.length && isAddr(CONFIG.token) && /\b(infect|\$infect|price|harga|mcap|market ?cap|holders?|liquidity|likuiditas|chart|contract|kontrak|\bca\b|token)\b/i.test(text)) calls.push(['scan_token', CONFIG.token]);
   if (/\b(stat|stats|price|harga|mcap|market ?cap|holder|qubits?|lattice)\b/i.test(text)) calls.push(['lattice_stats']);
-  else if (/\b(block|blok|chain|robinhood|network|jaringan|rpc|gas)\b/i.test(text)) calls.push(['chain_head']);
+  else if (/\b(block|blok|chain|base|network|jaringan|rpc|gas)\b/i.test(text)) calls.push(['chain_head']);
   return calls;
 }
 
 /* ---------------- prompt ---------------- */
 function systemPrompt() {
-  return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name}, a quantum-themed community project on ${CONFIG.chain.name} (Ethereum L2 built on Arbitrum tech, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
-The project token is $INFECT (Quantum Infect), contract ${CONFIG.token} on ${CONFIG.chain.name}, supply ${fmt(CONFIG.supply)}. Lore: every wallet is a qubit. Holding $INFECT = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
-Site pages: Quantum Lab (single-qubit circuit simulator with H, X, Y, Z, S, T gates and measurement), Token Scanner (risk score 0-100 for any Robinhood Chain token, from GoPlus security data + DexScreener market data), Lattice map, Q-Agent.
+  return `You are ${CONFIG.agent.name}, the AI research agent of ${CONFIG.name}, a quantum-themed community project on ${CONFIG.chain.name} (Ethereum L2 built on the OP Stack, incubated by Coinbase, chain ID ${CONFIG.chain.id}, gas paid in ETH, explorer ${CONFIG.chain.explorer}).
+${DEMO ? `The project token $INFECT is moving to ${CONFIG.chain.name}; its ${CONFIG.chain.name} contract has not been published yet, so there is no price, market cap or holder data. Never give or invent a contract address.` : `The project token is $INFECT (Quantum Infect), contract ${CONFIG.token} on ${CONFIG.chain.name}, supply ${fmt(CONFIG.supply)}.`} Lore: every wallet is a qubit. Holding $INFECT = state |1>, not holding = |0>. Every transfer entangles sender and receiver. Burning = decoherence.
+Site pages: Quantum Lab (single-qubit circuit simulator with H, X, Y, Z, S, T gates and measurement), Token Scanner (risk score 0-100 for any Base token, from GoPlus security data + DexScreener market data), Lattice map, Q-Agent.
 When a scan_token result is present: lead with the score and verdict, explain the critical issues and warnings in plain words, mention key market numbers, and say the score is an automated estimate, not a guarantee.
 ${DEMO ? 'The token is NOT launched yet: no contract address, market cap, holder or transfer data exists. Never invent a contract address or any token numbers.' : `Contract: ${CONFIG.token}.`}
 Style: friendly, sharp, a little playful, use quantum metaphors but keep explanations scientifically correct. Short answers (under 140 words) unless asked for depth. Use **bold** for key terms. Always reply in the same language the user writes in (e.g. Indonesian if they write Indonesian).
@@ -112,7 +112,7 @@ export async function ask(history, onTool = () => {}) {
 
 export const SUGGESTIONS = [
   'What is superposition?',
-  'How is $INFECT doing?',
+  'What is quantum tunneling?',
   'Show me lattice stats',
   'Can quantum computers break Ethereum?',
   'Apa itu entanglement?',

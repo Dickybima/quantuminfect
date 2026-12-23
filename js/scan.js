@@ -28,7 +28,7 @@ function render(t) {
   <div class="card scan-head" style="--c:${t.color}">
     ${img}
     <div class="scan-id">
-      <div class="row" style="gap:8px"><span class="tag solid">${esc(t.verdict)}</span><span class="muted mono" style="font-size:12px">ROBINHOOD CHAIN · ${CONFIG.chain.id}</span></div>
+      <div class="row" style="gap:8px"><span class="tag solid">${esc(t.verdict)}</span><span class="muted mono" style="font-size:12px">BASE · ${CONFIG.chain.id}</span></div>
       <h2>${esc(t.name)} <span class="muted">${esc(t.symbol)}</span></h2>
       <button class="ca" id="copy-ca">⧉ <span class="mono">${esc(t.address)}</span></button>
     </div>
@@ -65,7 +65,7 @@ function render(t) {
     <a class="btn violet" href="agent.html?q=${encodeURIComponent('Scan this token and explain the risks: ' + t.address)}">◉ Ask Q-Agent to explain</a>
     ${m?.url ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(m.url)}">Chart</a>` : ''}
     <a class="btn ghost" target="_blank" rel="noopener" href="${CONFIG.chain.explorer}/token/${t.address}">Explorer</a>
-    <a class="btn ghost" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(`Scanned ${t.symbol} on Robinhood Chain with the Quantum Infect Token Scanner: ${t.value}/100 (${t.verdict}). ${location.origin}${location.pathname}?token=${t.address}`)}">Share on X</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(`Scanned ${t.symbol} on Base with the Quantum Infect Token Scanner: ${t.value}/100 (${t.verdict}). ${location.origin}${location.pathname}?token=${t.address}`)}">Share on X</a>
   </div>`;
   $('#copy-ca').onclick = () => copy(t.address, 'Contract copied');
   const r = $('.scan-score .big').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 30, [t.color, '#12121a', '#7b3fe4']);
@@ -76,11 +76,11 @@ async function run(q) {
   q = (q || '').trim(); $('#err').textContent = '';
   if (!q) return;
   if (!isAddr(q)) {
-    $('#out').innerHTML = '<div class="card pad"><span class="live-dot"></span> Searching Robinhood Chain…</div>';
+    $('#out').innerHTML = '<div class="card pad"><span class="live-dot"></span> Searching Base…</div>';
     try {
       const list = await searchTokens(q);
       $('#out').innerHTML = list.length ? `<div class="card pad"><h3>Tokens matching “${esc(q)}”</h3><div class="results mt">${list.map((t) => `<button data-a="${esc(t.address)}">${t.image ? `<img src="${esc(t.image)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg'}))">` : '<span class="noimg"></span>'}<b>${esc(t.symbol)}</b><span class="muted">${esc(t.name)}</span><span class="mono muted">${mask(t.address)}</span><span>${fmtUsd(t.liquidity)} liq</span></button>`).join('')}</div></div>`
-        : `<div class="card pad">No Robinhood Chain tokens found for “${esc(q)}”. Try the contract address.</div>`;
+        : `<div class="card pad">No Base tokens found for “${esc(q)}”. Try the contract address.</div>`;
       $$('.results [data-a]').forEach((b) => (b.onclick = () => run(b.dataset.a)));
     } catch { $('#out').innerHTML = ''; $('#err').textContent = 'Search failed. Try again.'; }
     return;
@@ -90,7 +90,7 @@ async function run(q) {
   $('#out').innerHTML = '<div class="card pad"><span class="live-dot"></span> Measuring the contract: security scan + market data…</div>';
   try {
     const t = await scanToken(q);
-    if (!t) { $('#out').innerHTML = ''; $('#err').textContent = 'No token data found. Is this a token contract on Robinhood Chain? (Wallet addresses and brand-new tokens may not be indexed yet.)'; sfx('fail'); return; }
+    if (!t) { $('#out').innerHTML = ''; $('#err').textContent = 'No token data found. Is this a token contract on Base? (Wallet addresses and brand-new tokens may not be indexed yet.)'; sfx('fail'); return; }
     render(t); remember(t);
   } catch (e) { console.error(e); $('#out').innerHTML = ''; $('#err').textContent = 'Scanner unreachable right now (rate limit or network). Try again in a moment.'; sfx('fail'); }
 }

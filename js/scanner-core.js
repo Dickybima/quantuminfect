@@ -1,5 +1,5 @@
-// Token Scanner: real security + market data for any token on Robinhood Chain.
-//   security: GoPlus Security API (chain id 4663)
+// Token Scanner: real security + market data for any token on Base.
+//   security: GoPlus Security API (chain id from CONFIG.chain.id)
 //   market:   DexScreener
 // The score is a transparent heuristic: every deduction is listed in `checks`.
 import { CONFIG, fmt } from './common.js';
@@ -20,14 +20,14 @@ export const pct = (f) => (f == null ? '—' : `${(f * 100).toFixed(f * 100 < 1 
 export async function searchTokens(q) {
   const d = await (await fetch(DS_SEARCH + encodeURIComponent(q))).json();
   const seen = new Set();
-  return (d.pairs || []).filter((p) => p.chainId === 'robinhood').sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))
+  return (d.pairs || []).filter((p) => p.chainId === CONFIG.chain.dexscreener).sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))
     .filter((p) => !seen.has(p.baseToken.address.toLowerCase()) && seen.add(p.baseToken.address.toLowerCase()))
     .slice(0, 8).map((p) => ({ address: p.baseToken.address, name: p.baseToken.name, symbol: p.baseToken.symbol, liquidity: p.liquidity?.usd, mcap: p.marketCap || p.fdv, image: p.info?.imageUrl }));
 }
 
 async function market(addr) {
   const d = await (await fetch(DS_TOKEN + addr)).json();
-  const pairs = (d.pairs || []).filter((p) => p.chainId === 'robinhood' && p.baseToken.address.toLowerCase() === addr.toLowerCase());
+  const pairs = (d.pairs || []).filter((p) => p.chainId === CONFIG.chain.dexscreener && p.baseToken.address.toLowerCase() === addr.toLowerCase());
   if (!pairs.length) return null;
   const p = pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
   return {

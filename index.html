@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quantum Infect · The quantum lab on Robinhood Chain</title>
-<meta name="description" content="Quantum Infect: a quantum lab built on Robinhood Chain. An interactive qubit simulator, a live on-chain lattice and Q-AGENT, an AI agent that explains quantum computing.">
+<title>Quantum Infect · The quantum lab on Base</title>
+<meta name="description" content="Quantum Infect: a quantum lab built on Base. An interactive qubit simulator, a live on-chain lattice and Q-AGENT, an AI agent that explains quantum computing.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quantum Infect">
-<meta property="og:title" content="Quantum Infect · The quantum lab on Robinhood Chain">
-<meta property="og:description" content="Quantum Infect: a quantum lab built on Robinhood Chain. An interactive qubit simulator, a live on-chain lattice and Q-AGENT, an AI agent that explains quantum computing.">
+<meta property="og:title" content="Quantum Infect · The quantum lab on Base">
+<meta property="og:description" content="Quantum Infect: a quantum lab built on Base. An interactive qubit simulator, a live on-chain lattice and Q-AGENT, an AI agent that explains quantum computing.">
 <link rel="canonical" href="https://www.quantuminfect.xyz/">
 <meta property="og:url" content="https://www.quantuminfect.xyz/">
 <meta property="og:image" content="https://www.quantuminfect.xyz/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Quantum Infect: the quantum lab on Robinhood Chain">
+<meta property="og:image:alt" content="Quantum Infect: the quantum lab on Base">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@quantuminfect">
-<meta name="twitter:image:alt" content="Quantum Infect: the quantum lab on Robinhood Chain">
-<meta name="twitter:title" content="Quantum Infect · The quantum lab on Robinhood Chain">
-<meta name="twitter:description" content="Quantum Infect: a quantum lab built on Robinhood Chain. An interactive qubit simulator, a live on-chain lattice and Q-AGENT, an AI agent that explains quantum computing.">
+<meta name="twitter:image:alt" content="Quantum Infect: the quantum lab on Base">
+<meta name="twitter:title" content="Quantum Infect · The quantum lab on Base">
+<meta name="twitter:description" content="Quantum Infect: a quantum lab built on Base. An interactive qubit simulator, a live on-chain lattice and Q-AGENT, an AI agent that explains quantum computing.">
 <meta name="twitter:image" content="https://www.quantuminfect.xyz/img/og-image.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,13 +36,13 @@
   <section class="hero">
     <div>
       <h1 data-glitch>QUANTUM <span class="hl">INFECT</span></h1>
-      <p class="lead">Quantum Infect is a quantum lab built on Robinhood Chain. Learn how qubits, superposition and entanglement really work in an interactive Quantum Lab, explore live on-chain activity as a quantum lattice, and ask <b>Q-AGENT</b>, an AI agent that explains quantum computing and reads the chain in real time.</p>
+      <p class="lead">Quantum Infect is a quantum lab built on Base. Learn how qubits, superposition and entanglement really work in an interactive Quantum Lab, explore live on-chain activity as a quantum lattice, and ask <b>Q-AGENT</b>, an AI agent that explains quantum computing and reads the chain in real time.</p>
       <div class="row mt2">
         <a class="btn lg violet" href="agent.html">◉ Ask Q-Agent</a>
         <a class="btn ghost lg" href="lab.html">⚛ Open the Lab</a>
       </div>
       <button class="ca-chip mt2" id="hero-ca" title="Copy contract address"><b>$INFECT</b><span class="mono" id="hero-ca-addr"></span><span class="cp">⧉ COPY</span></button>
-      <p class="muted mt" style="font-size:14px">Chain ID 4663 · gas in ETH · <a class="link" href="#" id="hero-add">add network</a> · <a class="link" href="scan.html">scan a token</a></p>
+      <p class="muted mt" style="font-size:14px">Chain ID 8453 · gas in ETH · <a class="link" href="#" id="hero-add">add network</a> · <a class="link" href="scan.html">scan a token</a></p>
     </div>
     <div class="hero-art">
       <canvas id="hero-cv" width="220" height="220"></canvas>
@@ -51,7 +51,7 @@
   </section>
 
   <div class="stats-strip" data-reveal>
-    <div class="stat"><div class="k">Host block</div><div class="v ok" id="s-block">—</div><div class="s">live Robinhood Chain head</div></div>
+    <div class="stat"><div class="k">Host block</div><div class="v ok" id="s-block">—</div><div class="s">latest Base block</div></div>
     <div class="stat"><div class="k">Block time</div><div class="v q" id="s-bt">—</div><div class="s">average over the last 200 blocks</div></div>
     <div class="stat"><div class="k">Transactions</div><div class="v" id="s-txs">—</div><div class="s">in the latest block</div></div>
     <div class="stat"><div class="k">Gas price</div><div class="v" id="s-gas">—</div><div class="s">gwei, paid in ETH</div></div>
@@ -59,7 +59,7 @@
 
   <section class="sec" id="infect">
     <div class="sec-head" data-reveal><div class="kicker">Token</div><h2>$INFECT, live</h2>
-      <p>The Quantum Infect token on Robinhood Chain. Real market and security data, refreshed every 30 seconds.</p></div>
+      <p>The Quantum Infect token on Base. Real market and security data, refreshed every 30 seconds.</p></div>
     <div class="card tok-live" data-reveal>
       <div class="tl-head">
         <img class="pixel" id="tl-img" alt="">
@@ -94,7 +94,7 @@
     <div class="card cure-band" data-reveal style="background:color-mix(in srgb, var(--q-500) 7%, white)">
       <img class="pixel" id="agent-img" width="96" height="96" alt="">
       <div><div class="kicker">AI agent</div><h2>Meet Q-AGENT</h2>
-        <p class="mt" style="margin-bottom:0">A research agent that lives on the lattice. It explains quantum physics in plain words, reads live Robinhood Chain data and scans any token you paste for risk. English or Bahasa Indonesia.</p>
+        <p class="mt" style="margin-bottom:0">A research agent that lives on the lattice. It explains quantum physics in plain words, reads live Base data and scans any token you paste for risk. English or Bahasa Indonesia.</p>
         <div class="opts"><span>⚙ lattice_stats()</span><span>⚙ scan_token()</span><span>⚙ chain_head()</span></div></div>
       <a class="btn violet lg" href="agent.html">Talk to Q-Agent →</a>
     </div>
@@ -104,8 +104,8 @@
     <div class="sec-head" data-reveal><div class="kicker">State preparation</div><h2>Get started in 4 steps</h2>
       <p>Everything on this site is free to use. Here's the quickest way through it.</p></div>
     <div class="grid g4">
-      <div class="card vec-card step-card" data-reveal><div class="n">01</div><div class="vi">◈</div><h3>Connect your wallet</h3><p>Pick MetaMask, Rabby, OKX or any EVM wallet. We add Robinhood Chain (ID 4663) for you. Read-only: nothing is ever sent without your approval.</p><button class="btn sm violet" id="join-connect">Connect Wallet</button></div>
-      <div class="card vec-card step-card" data-reveal><div class="n">02</div><div class="vi">⌕</div><h3>Scan a token</h3><p>Paste any Robinhood Chain token into the Token Scanner and get a 0-100 risk score: honeypot, tax, owner powers, holders and liquidity.</p><a class="btn sm ghost" href="scan.html">Open Scanner</a></div>
+      <div class="card vec-card step-card" data-reveal><div class="n">01</div><div class="vi">◈</div><h3>Connect your wallet</h3><p>Pick MetaMask, Rabby, OKX or any EVM wallet. We add the Base network (ID 8453) for you. Read-only: nothing is ever sent without your approval.</p><button class="btn sm violet" id="join-connect">Connect Wallet</button></div>
+      <div class="card vec-card step-card" data-reveal><div class="n">02</div><div class="vi">⌕</div><h3>Scan a token</h3><p>Paste any Base token into the Token Scanner and get a 0-100 risk score: honeypot, tax, owner powers, holders and liquidity.</p><a class="btn sm ghost" href="scan.html">Open Scanner</a></div>
       <div class="card vec-card step-card" data-reveal><div class="n">03</div><div class="vi">⚛</div><h3>Play with a qubit</h3><p>In the Quantum Lab, apply real gates like H, X and Z, watch the Bloch sphere move, then measure it 1000 times.</p><a class="btn sm ghost" href="lab.html">Open Quantum Lab</a></div>
       <div class="card vec-card step-card" data-reveal><div class="n">04</div><div class="vi">◉</div><h3>Ask Q-Agent</h3><p>Ask anything about quantum physics, or paste a token address and Q-Agent explains its risks in plain words. English or Bahasa Indonesia.</p><a class="btn sm ghost" href="agent.html">Talk to Q-Agent</a></div>
     </div>

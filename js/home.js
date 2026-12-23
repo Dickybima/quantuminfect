@@ -1,10 +1,10 @@
-import { CONFIG, $, $$, esc, fmt, mask, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, chainStats, ensureChain, toast, copy } from './common.js';
+import { CONFIG, $, $$, esc, fmt, mask, isAddr, countTo, quantumArt, sfx, burst, glitch, watchReveals, mountChrome, chainStats, ensureChain, toast, copy } from './common.js';
 import { scanToken, fmtUsd, fmtPrice } from './scanner-core.js';
 
 mountChrome('Home');
 $$('.tk').forEach((e) => (e.textContent = CONFIG.ticker));
 $('#agent-img').src = quantumArt('#7b3fe4', { mood: 'agent' });
-$('#hero-add').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Robinhood Chain ready')).catch(() => toast('Request rejected', true)); };
+$('#hero-add').onclick = (e) => { e.preventDefault(); ensureChain().then(() => toast('Base network ready')).catch(() => toast('Request rejected', true)); };
 import('./wallet.js').then((w) => {
   const b = $('#join-connect');
   w.onAccount((a) => { b.textContent = a ? '✓ Wallet connected' : 'Connect Wallet'; b.className = a ? 'btn sm ghost' : 'btn sm violet'; });
@@ -70,16 +70,18 @@ async function load() {
   countTo($('#s-txs'), v.txs);
   $('#s-gas').textContent = v.gasGwei == null ? '—' : v.gasGwei < 0.01 ? v.gasGwei.toFixed(4) : v.gasGwei.toFixed(3);
 }
-load().catch((e) => console.warn('Robinhood Chain RPC unreachable', e));
+load().catch((e) => console.warn('Base RPC unreachable', e));
 setInterval(() => load().catch(() => {}), 10000);
 
-/* ---------- $INFECT live card ---------- */
+/* ---------- $INFECT live card (shown only once the Base contract is set) ---------- */
 const CA = CONFIG.token;
+if (!isAddr(CA)) { $('#hero-ca').remove(); $('#infect').remove(); }
+else {
 $('#hero-ca-addr').textContent = mask(CA);
 $('#tl-ca-addr').textContent = CA;
 [$('#hero-ca'), $('#tl-ca')].forEach((b) => (b.onclick = () => { copy(CA, '$INFECT contract copied'); sfx('click'); }));
 $('#tl-img').src = quantumArt('#7b3fe4');
-$('#tl-chart').href = CONFIG.chartUrl || `https://dexscreener.com/robinhood/${CA}`;
+$('#tl-chart').href = CONFIG.chartUrl || `https://dexscreener.com/${CONFIG.chain.dexscreener}/${CA}`;
 $('#tl-scan').href = `scan.html?token=${CA}`;
 $('#tl-exp').href = `${CONFIG.chain.explorer}/token/${CA}`;
 async function loadToken() {
@@ -96,3 +98,4 @@ async function loadToken() {
 }
 loadToken().catch((e) => console.warn('$INFECT data unavailable', e));
 setInterval(() => loadToken().catch(() => {}), 30000);
+}

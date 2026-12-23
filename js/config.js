@@ -1,26 +1,29 @@
 // ============================================================
 //  QUANTUM INFECT — site configuration.
-//  $INFECT is live on Robinhood Chain: token stats, the lattice map and
-//  Q-Agent read real on-chain data from the contract below.
+//  Network: Base (chain ID 8453).
+//  $INFECT on Base: set `token` (and `chartUrl`) below once the Base contract is
+//  published. While `token` is empty, every $INFECT section stays hidden.
 // ============================================================
 export const CONFIG = {
   name: 'QUANTUM INFECT',
   ticker: 'INFECT',
-  token: '0x6243caf0cd3c340146184f68d115b7083c1e7cf0', // $INFECT on Robinhood Chain
+  token: '',            // $INFECT contract on Base (coming soon)
   decimals: 18,
   supply: 1_000_000_000,
 
   buyUrl: '',           // DEX swap link
-  chartUrl: 'https://dexscreener.com/robinhood/0x10306ec57a2a4752f60ff17d470ed0d96ddc592060235ba07c025a7be641df44', // DexScreener chart
+  chartUrl: '',         // DexScreener chart link for $INFECT on Base
   x: 'https://x.com/quantuminfect', // project X profile (nav icon + footer link)
   telegram: '',
 
   chain: {
-    id: 4663,
-    hex: '0x1237',
-    name: 'Robinhood Chain',
-    rpc: 'https://rpc.mainnet.chain.robinhood.com',
-    explorer: 'https://robinhoodchain.blockscout.com',
+    id: 8453,
+    hex: '0x2105',
+    name: 'Base',
+    rpc: 'https://mainnet.base.org',
+    explorer: 'https://basescan.org',             // links for addresses, tokens, txs
+    api: 'https://base.blockscout.com',            // Blockscout API (holder counts)
+    dexscreener: 'base',                           // DexScreener chain id
   },
 
   // Optional: WalletConnect project id (free at https://cloud.reown.com). Adds a
